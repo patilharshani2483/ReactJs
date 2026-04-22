@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .div {
+            margin: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ul li {
+            display: inline-block;
+            align-items: center;
+
+        }
+
+        button {
+            padding: 15px;
+            border: 3px solid black;
+            border-radius: 5px;
+            background-color: palegreen;
+            color: whitesmoke;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 1.5em;
+            font-weight: bolder;
+            font-style: oblique;
+
+        }
+
+        button:hover {
+            background-color: palevioletred;
+            color: black;
+        }
+
+        table {
+            padding: 20px;
+            background-color: lightsalmon;
+            color: black;
+            font-weight: bold;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            border-radius: 8px;
+        }
+
+         .modal{
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top:0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            text-align: center;
+        }
+
+        .modal-content{
+            margin-top: 5%;
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .close{
+            position: absolute;
+            top:20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <table align="center" border="1" cellspacing="10px">
+
+
+        <div id="imgModal" class="modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="bigImage">
+        </div>
+
+        <div class="div">
+            <ul>
+                <li><button onclick="filterProducts('all')">All</button></li>
+                <li><button onclick="filterProducts('Beauty')">Beauty</button></li>
+                <li><button onclick="filterProducts('Cosmetic')">Cosmetic</button></li>
+                <li><button onclick="filterProducts('Footwear')">Footwear</button></li>
+                <li><button onclick="filterProducts('Clothes')">Clothes</button></li>
+                <li><button ondblclick="filterProducts('Pen')">Pen</button></li>
+
+            </ul>
+        </div>
+        <thead>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Product</th>
+            <th>Image</th>
+        </thead>
+
+        <tbody id="prodata">
+
+        </tbody>
+    </table>
+
+
+    <script>
+        let Ecommrace = [{
+
+            "category": "Beauty",
+            "productName": "Vitamin C Face Serum",
+            "price": 699,
+            "description": "Brightening serum that helps improve skin glow and reduce dark spots.",
+            "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+            "category": "Beauty",
+            "productName": "Herbal Face Wash",
+            "price": 299,
+            "description": "Gentle herbal cleanser that removes dirt and keeps skin fresh.",
+                         "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+
+        },
+        {
+            "category": "Beauty",
+            "productName": "Aloe Vera Moisturizer",
+            "price": 399,
+            "description": "Lightweight moisturizer that hydrates skin and gives a natural glow.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Beauty",
+            "productName": "Rose Water Toner",
+            "price": 199,
+            "description": "Refreshing toner that tightens pores and refreshes the skin.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Beauty",
+            "productName": "Natural Face Scrub",
+            "price": 349,
+            "description": "Exfoliating scrub that removes dead skin cells and softens skin.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+
+        {
+            "category": "Cosmetic",
+            "productName": "Matte Lipstick",
+            "price": 499,
+            "description": "Long-lasting matte lipstick available in trendy shades.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Cosmetic",
+            "productName": "Liquid Eye Liner",
+            "price": 249,
+            "description": "Smooth waterproof eyeliner for precise and bold eye makeup.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Cosmetic",
+            "productName": "Compact Face Powder",
+            "price": 399,
+            "description": "Oil-control compact powder for a smooth and flawless finish.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Cosmetic",
+            "productName": "Nail Polish Set",
+            "price": 599,
+            "description": "Colorful nail polish set perfect for daily and party looks.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Cosmetic",
+            "productName": "Makeup Brush Kit",
+            "price": 899,
+            "description": "Professional makeup brush set for smooth makeup application.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+
+        {
+            "category": "Footwear",
+            "productName": "Running Sports Shoes",
+            "price": 2499,
+            "description": "Comfortable sports shoes designed for running and daily workouts.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Footwear",
+            "productName": "Casual Sneakers",
+            "price": 1999,
+            "description": "Stylish sneakers perfect for casual outings and daily wear.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Footwear",
+            "productName": "Leather Formal Shoes",
+            "price": 2999,
+            "description": "Premium leather shoes ideal for office and formal occasions.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Footwear",
+            "productName": "Comfort Sandals",
+            "price": 899,
+            "description": "Lightweight sandals designed for maximum comfort.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Footwear",
+            "productName": "Classic Loafers",
+            "price": 1799,
+            "description": "Elegant loafers suitable for smart casual outfits.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+
+        {
+            "category": "Clothes",
+            "productName": "Designer Georgette Saree",
+            "price": 2299,
+            "description": "Flowy georgette saree with stylish modern design perfect for parties.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Clothes",
+            "productName": "Cotton Kurti",
+            "price": 799,
+            "description": "Comfortable cotton kurti suitable for everyday wear.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Clothes",
+            "productName": "Denim Jeans",
+            "price": 1499,
+            "description": "Stylish denim jeans with a modern slim fit design.",
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c",
+                            "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+
+        },
+        {
+            "category": "Clothes",
+            "productName": "Casual T-Shirt",
+            "price": 499,
+            "description": "Soft cotton t-shirt perfect for daily casual wear.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Clothes",
+            "productName": "Winter Hoodie",
+            "price": 1299,
+            "description": "Warm hoodie designed for winter comfort and style.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+
+        {
+            "category": "Pen",
+            "productName": "Ball Point Pen",
+            "price": 10,
+            "description": "Smooth writing ball pen ideal for daily office or school use.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Pen",
+            "productName": "Gel Ink Pen",
+            "price": 25,
+            "description": "Premium gel pen that provides smooth and dark writing.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Pen",
+            "productName": "Roller Ball Pen",
+            "price": 40,
+            "description": "Elegant roller pen for professional writing.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Pen",
+            "productName": "Luxury Metal Pen",
+            "price": 350,
+            "description": "Stylish metal pen perfect for gifting.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        },
+        {
+            "category": "Pen",
+            "productName": "Classic Fountain Pen",
+            "price": 499,
+            "description": "Traditional fountain pen designed for smooth ink flow.",
+                        "image": "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=600&q=80"
+
+        }
+
+        ];
+
+        // console.log(Ecommrace);
+
+
+        function filterProducts(cat) {
+            let filterArray;
+
+            if (cat === 'all') {
+                filterArray = Ecommrace
+            }
+            else {
+                filterArray = Ecommrace.filter((item) => {
+                    return item.category === cat;
+                })
+            }
+
+            printTable(filterArray);
+        }
+
+
+        function printTable(data) {
+            let str = "";
+            data.forEach((item) => {
+                str += `
+          <tr>
+            <td>${item.productName}</td>
+            <td>${item.category}</td>
+            <td>${item.price}</td>
+            <td>${item.description}</td>
+             <td>
+            <img src="${item.image}" width="80"
+            style="cursor:pointer"
+            onclick="showImage('${item.image}')">
+            </td>
+            </tr>
+                `
+            });
+            document.getElementById("prodata").innerHTML = str;
+
+
+        }
+        printTable(Ecommrace);
+
+
+        // image modal
+
+        function showImage(src) {
+
+            document.getElementById("imgModal").style.display = "block";
+            document.getElementById("bigImage").src = src;
+
+        }
+
+
+        function closeModal() {
+            document.getElementById("imgModal").style.display = "none";
+        }
+
+    </script>
+
+</body>
+
+</html>

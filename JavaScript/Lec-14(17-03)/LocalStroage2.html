@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+   //Asending order and index start with 0
+    <script>
+        localStorage.setItem('usename', 'Sejal');
+        let uName = localStorage.getItem('username');
+        console.log(uName);
+        let index = localStorage.key(0);
+        console.log("index of:", index);  
+        console.log("----------------");
+        
+        
+        
+        localStorage.setItem('email','sejju@gmail.com');
+        let Ename=localStorage.getItem('email');
+        console.log(Ename);
+        let Eindex=localStorage.key(1);
+        console.log("index of email:",Eindex);
+        console.log("------------------");
+        
+
+
+        localStorage.setItem('address','Rami Park 303 Dindoli Suart');
+        let Aname=localStorage.getItem('address');
+        console.log(Aname);
+        let Aindex=localStorage.key(2);
+        console.log("index of address:",Aindex);
+        
+        
+        
+        
+        
+    </script>
+
+</body>
+
+</html>

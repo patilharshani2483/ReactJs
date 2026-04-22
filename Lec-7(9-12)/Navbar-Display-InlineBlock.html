@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: black;
+            text-decoration: none;
+            list-style: none;
+            text-transform: uppercase;
+        }
+
+        body{
+            padding: 0px;
+        }
+
+
+        .nav{
+            background-color: palevioletred;
+            padding: 20px;
+            display: flex;
+        }
+
+
+        .nav .logo{
+            padding: 0 100px;
+            font-size: 2em;
+        }
+
+        .nav ul li{
+            padding: 0 30px;
+            display: inline-block;
+        }
+
+        .aside-nav{
+            width:20%;
+            /* margin-top: 100px; */
+            height: 800px;
+            padding: 20px;
+            background-color: palegreen;
+        }
+
+        .aside-nav .logo{
+            padding: 0 20px;
+            font-size: 2em;
+        }
+
+        .aside-nav ul li{
+            display: block;
+            padding: 10px 20px;
+            text-align: left;
+        }
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <label for="" class="logo">Coffee</label>
+
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Coffee</a></li>
+            <li><a href="">Shop</a></li>
+            <li><a href="">Blog</a></li>
+            
+        </ul>
+    </div>
+
+    <div class="aside-nav">
+        <div class="logo">
+            Coffee
+        </div>
+         <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Coffee</a></li>
+            <li><a href="">Shop</a></li>
+            <li><a href="">Blog</a></li>
+            
+        </ul>
+
+    </div>
+    
+</body>
+</html>

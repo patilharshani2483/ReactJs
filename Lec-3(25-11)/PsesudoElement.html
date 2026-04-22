@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo Element Example</title>
+</head>
+
+<style>
+
+    h2::before
+    {
+        content: '✽';
+    }
+
+    h2::after
+    {
+        content: '⋆';
+    }
+
+    p::first-letter
+    {
+        color: rgb(red, green, blue);
+        font-size: 2em;
+    }
+
+    p::first-line
+    {
+        color: pink;
+    }
+
+    li::marker
+    {
+        content: '⭐';
+    }
+
+    input:focus::placeholder
+    {
+        color: white;
+    }
+
+    p::selection
+    {
+        color:white;
+    }
+</style>
+<body>
+    <!-- ::After&::Before Pseudo Class -->
+    <h1>::After & ::Before(Pseudo Class Example)</h1>
+    <h2>Welcome To Tops Technology</h2>
+
+
+    <!-- ::First Letter & First Line -->
+    <h1>::First Letter & First Line</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi quas vel, aliquam nisi pariatur culpa, laudantium quod, dolore dolor reiciendis nesciunt obcaecati sapiente ab necessitatibus est illo. Ullam, magni aliquam?</p>
+
+    <!-- ::Marker -->
+    <h1>::Marker Example</h1>
+    <ul>
+        <li>item-1</li>
+        <li>item-2</li>
+        <li>item-3</li>
+        <li>item-4</li>
+        <li>item-5</li>
+
+    
+        <!-- li*5{item-$} -->
+
+    </ul>
+    
+</body>
+</html>

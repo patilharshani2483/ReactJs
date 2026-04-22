@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: lightcoral;
+        }
+        .div{
+            margin: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ul li{
+            display: inline-block;
+            font-weight: bolder;
+        }
+
+        button{
+            background-color: peru;
+            color: whitesmoke;
+            padding: 10px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 1.5em;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <table align="center" border="1" cellspacing="10px">
+        <div class="div">
+            <ul>
+                <li><button onclick="filterproduct('all')">All</button></li>
+                <li><button onclick="filterproduct('Clothes')">Clothes</button></li>
+                <li><button onclick="filterproduct('Electrinics')">Electrinics</button></li>
+                
+            </ul>
+        </div>
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="prodata">
+
+        </tbody>
+    </table>
+    
+
+    
+    <script>
+        let product=[{
+            categoryName:"Clothes",
+            Pname:'Skirt',
+            price:7000,
+            description:"Skirt is very beautiful"
+
+        },
+
+
+        {
+            categoryName:"Clothes",
+            Pname:'Top',
+            price:8000,
+            description:"Top is very ColorFul"
+            
+        },
+    
+
+
+        {
+            categoryName:"Clothes",
+            Pname:'Crop-Tops',
+            price:5000,
+            description:"Crop-Top is very beautiful"
+            
+        },
+
+
+        {
+            categoryName:"Electrinics",
+            Pname:'Ac',
+            price:45000,
+            description:"Ac is Very Cooling"
+            
+        },
+
+
+         {
+            categoryName:"Electrinics",
+            Pname:'Fan',
+            price:5000,
+            description:"Fan is Very Cooling"
+            
+        },
+
+         {
+            categoryName:"Electrinics",
+            Pname:'Washing Machine',
+            price:45000,
+            description:"Washine Machine is Very Cooling"
+            
+        }];
+
+    // console.log(product);
+
+
+    function filterproduct(cat){
+        let filterArray;
+        if(cat==='all')
+        {
+        filterArray=product;
+        }
+        else{
+            filterArray=product.filter((index,i)=>{
+                if(index.categoryName===cat)
+            {
+                return index
+            }
+            })
+        }
+        printtable(filterArray)
+
+    }
+    
+    
+
+        function printtable(data){
+            let str="";
+            data.forEach((index,i,data)=>{
+                str+=`  
+                <tr>
+                    <td>${index.Pname}</td>
+                    <td>${index.categoryName}</td>
+                    <td>${index.price}</td>
+                    <td>${index.description}</td>
+                    </tr>
+                           `
+            });
+            document.getElementById('prodata').innerHTML=str;
+        }
+        printtable(product)
+    </script>
+</body>
+</html>

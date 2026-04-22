@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: lightcyan;
+        }
+        .div{
+            margin: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ul li{
+            display: inline-block;
+            
+        }
+
+        button{
+            background-color: greenyellow;
+            color: peru;
+            padding: 8px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: bolder;
+            font-size: 1.5em;
+            border: 2px solid black;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <table align="center" border="2" cellspacing="10px">
+
+         <div class="div">
+            <ul>
+                <li><button onclick="filterproducts('all')">All</button></li>
+                <li><button onclick="filterproducts('Clothes')">Clothes</button></li>
+                <li><button onclick="filterproducts('Electronics')">Electronics</button></li>
+                <li><button onclick="filterproducts('Shoes')">Shoes</button></li>
+                <li><button onclick="filterproducts('Beauty')">Beauty</button></li>
+                <li><button onclick="filterproducts('Other')">Other</button></li>
+            </ul>
+        </div>
+
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="prodata">    
+
+        </tbody>
+       
+    </table>
+
+    <script>
+
+        let products=[{
+            categoryName:"Clothes",
+            Pname:"Skirt",
+            price:7000,
+            Description:"Beautiful skirt"
+        },
+
+        {
+          categoryName:"Clothes",
+          Pname:"Top",
+          price:3000,
+         description:"Stylish top"
+        },
+
+        {
+         categoryName:"Electronics",
+         Pname:"AC",
+         price:45000,
+         description:"Cooling AC"
+        },
+
+        {
+       categoryName:"Electronics",
+       Pname:"Fan",
+       price:3000,
+       description:"Ceiling fan"
+      },
+
+     {
+    categoryName:"Shoes",
+    Pname:"Sneakers",
+    price:5000,
+    description:"Running shoes"
+    },
+
+    {
+    categoryName:"Shoes",
+     Pname:"Boots",
+     price:7000,
+     description:"Leather boots"
+   },
+
+   {
+   categoryName:"Beauty",
+   Pname:"Lipstick",
+   price:900,
+  description:"Matte lipstick"
+ },
+
+ {
+   categoryName:"Other",
+  Pname:"Bag",
+  price:2000,
+  description:"Travel bag"
+ }
+
+    ];
+
+    // console.log(products);
+
+
+    function filterproducts(cat){
+        let filterArray;
+
+        if(cat ==="all")
+        {
+            filterArray=products;
+
+        }
+        else{
+            filterArray=products.filter((item)=>{
+                return item.categoryName===cat;
+            });
+        }
+
+        printTable(filterArray);
+    }
+    
+
+    function printTable(data){
+        let str="";
+        data.forEach((index,i,data)=>{
+            str+=`
+            <tr>
+                <td>${index.Pname}</td>
+                <td>${index.categoryName}</td>
+                <td>${index.price}</td>
+                <td>${index.description}</td>
+                </tr>
+                `;
+        });
+
+        document.getElementById("prodata").innerHTML=str;
+    }
+
+    printTable(products);
+    </script>
+    
+</body>
+</html>

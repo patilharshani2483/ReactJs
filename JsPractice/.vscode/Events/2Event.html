@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+    <!-- OutSide Event Handling (js handle)  : 
+     node.event=()=>{
+     } -->
+
+
+     <button id="btn1">Submit</button>
+     <div>This is Box</div>
+
+    <script>
+
+        let btn1=document.querySelector("#btn1");
+        btn1.onclick = () =>{
+            console.log("btn1 was clicked");
+            let a=25;
+            a++;
+            console.log(a); //26
+            
+            
+        }
+
+        let div=document.querySelector("div");
+        div.onmouseover = () =>{
+            console.log("You are inside div");
+            
+        }
+
+        // high proprity is js events agar ek bar onclick event handle ki to dusari bar nhi kr sakte he bcoz first vali ovveride ho jayegi and 2 vale pe perform hoga
+
+    </script>
+    
+</body>
+</html>

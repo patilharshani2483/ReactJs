@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coolors-style Cards Grid (8 cards)</title>
+
+  <!-- Simple Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page-bg: #fafafa;
+      --card-radius: 14px;
+      --card-padding: 34px;
+      --gap: 28px;
+      --text-quiet: rgba(0,0,0,0.55);
+    }
+
+    /* Page layout */
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--page-bg);
+      color:#0b2540;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    h1.page-title{
+      margin:0 0 20px 0;
+      font-size:20px;
+      color:#333;
+      font-weight:700;
+    }
+
+    /* Grid for cards */
+    .cards-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:var(--gap);
+    }
+
+    /* Card base */
+    .card{
+      --bg: #f0f7ff;           /* default fallback */
+      --hover-bg: #00b7ff;     /* fallback hover */
+      --text-color: #08394b;
+      background: var(--bg);
+      padding: var(--card-padding);
+      border-radius: var(--card-radius);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+      transition: transform 260ms ease, box-shadow 260ms ease, background-color 260ms ease, color 260ms ease;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      min-height: 260px;
+      color: var(--text-color);
+      text-decoration:none; /* when using <a> */
+      outline: none;
+    }
+
+    /* Hover: change whole card */
+    .card:hover,
+    .card:focus{
+      background: var(--hover-bg);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(12,40,80,0.08);
+      color: white;
+    }
+
+    /* Typography inside card */
+    .card__title{
+      font-size:44px;
+      line-height:1;
+      margin:0;
+      font-weight:800;
+      letter-spacing:-0.02em;
+    }
+    .card__text{
+      margin:0;
+      color: var(--card-text, var(--text-quiet));
+      font-weight:500;
+      line-height:1.5;
+    }
+    .card__cta{
+      margin-top:auto; /* push CTA to bottom */
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      text-transform:uppercase;
+      font-size:13px;
+      letter-spacing:0.06em;
+    }
+    /* CTA icon (simple) */
+    .card__cta::after{
+      content: "→";
+      font-weight:700;
+      transform:translateY(-1px);
+      opacity:0.9;
+    }
+
+    /* Per-card color variables (8 cards) */
+    .card.c1{ --bg:#D9FBFD; --hover-bg:#00B7FF; --text-color:#057A86; --card-text: rgba(5,122,134,0.9);}
+    .card.c2{ --bg:#E6EEFF; --hover-bg:#2F6BFF; --text-color:#1b3e94; --card-text: rgba(27,62,148,0.9);}
+    .card.c3{ --bg:#F4E6FF; --hover-bg:#B24CFF; --text-color:#6e2b96; --card-text: rgba(110,43,150,0.85);}
+    .card.c4{ --bg:#FFEBF0; --hover-bg:#FF3B8F; --text-color:#9a1f53; --card-text: rgba(154,31,83,0.85);}
+    .card.c5{ --bg:#FFEFE6; --hover-bg:#FF7A2D; --text-color:#a34a14; --card-text: rgba(163,74,20,0.85);}
+    .card.c6{ --bg:#FFF3E6; --hover-bg:#FFB44D; --text-color:#8a4f11; --card-text: rgba(138,79,17,0.85);}
+    .card.c7{ --bg:#FDEFF6; --hover-bg:#FF6AA6; --text-color:#8a2f53; --card-text: rgba(138,47,83,0.85);}
+    .card.c8{ --bg:#FDEFD8; --hover-bg:#FFB86B; --text-color:#7a3f12; --card-text: rgba(122,63,18,0.85);}
+
+    /* When card bg is dark on hover, ensure CTA & small text are visible */
+    .card:hover .card__text,
+    .card:focus .card__text{
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .cards-grid{ grid-template-columns: repeat(2, 1fr); }
+      .card__title{ font-size:38px; }
+    }
+    @media (max-width: 560px){
+      .cards-grid{ grid-template-columns: 1fr; }
+      body{ padding:20px; }
+      .card__title{ font-size:32px; }
+    }
+
+    /* Optional: keyboard focus visible */
+    .card:focus{
+      box-shadow: 0 0 0 4px rgba(0,183,255,0.14), 0 18px 36px rgba(12,40,80,0.08);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">Coolors-style cards — hover a whole card</h1>
+
+    <div class="cards-grid">
+
+      <a class="card c1" href="#gen" role="link" aria-label="Palette Generator">
+        <h2 class="card__title">Palette<br>Generator</h2>
+        <p class="card__text">Create beautiful color schemes in seconds with the worldwide loved palette tool.</p>
+        <div class="card__cta">Start the generator</div>
+      </a>
+
+      <a class="card c2" href="#explore" role="link" aria-label="Explore Palettes">
+        <h2 class="card__title">Explore<br>Palettes</h2>
+        <p class="card__text">Get inspired by thousands of beautiful color schemes — search by color, style or hex value.</p>
+        <div class="card__cta">Explore 10M+ palettes</div>
+      </a>
+
+      <a class="card c3" href="#image" role="link" aria-label="Image Picker">
+        <h2 class="card__title">Image<br>Picker</h2>
+        <p class="card__text">Extract beautiful colors from your photos and turn them into palettes for projects.</p>
+        <div class="card__cta">Launch the image picker</div>
+      </a>
+
+      <a class="card c4" href="#contrast" role="link" aria-label="Contrast Checker">
+        <h2 class="card__title">Contrast<br>Checker</h2>
+        <p class="card__text">Check color contrast for accessibility and make sure text is readable on any background.</p>
+        <div class="card__cta">Open contrast checker</div>
+      </a>
+
+      <a class="card c5" href="#visualizer" role="link" aria-label="Palette Visualizer">
+        <h2 class="card__title">Palette<br>Visualizer</h2>
+        <p class="card__text">Visualize how palettes look on UI elements like buttons, backgrounds and cards.</p>
+        <div class="card__cta">View visualizer</div>
+      </a>
+
+      <a class="card c6" href="#collections" role="link" aria-label="Collections">
+        <h2 class="card__title">Collections</h2>
+        <p class="card__text">Save and organize your favorite palettes into collections for quick access.</p>
+        <div class="card__cta">Open collections</div>
+      </a>
+
+      <a class="card c7" href="#trends" role="link" aria-label="Trends">
+        <h2 class="card__title">Trends</h2>
+        <p class="card__text">Explore trending color palettes used in design and see what's popular now.</p>
+        <div class="card__cta">See trends</div>
+      </a>
+
+      <a class="card c8" href="#resources" role="link" aria-label="Resources">
+        <h2 class="card__title">Resources</h2>
+        <p class="card__text">Get tutorials, palettes for print and tools to export colors to your projects.</p>
+        <div class="card__cta">Browse resources</div>
+      </a>
+
+    </div>
+  </div>
+</body>
+</html>

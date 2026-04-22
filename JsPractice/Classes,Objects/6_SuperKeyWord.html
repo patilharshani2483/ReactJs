@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    The super keyword is used to call the constructor of its parent class to access the parent's properties and methods
+
+
+    super(arg) // call Parent's  constructor
+    super.parentMethod(args)
+
+    <script>
+        class parent
+        {
+            start(){
+                console.log("Parent Class is Started..");
+                
+            }
+        }
+
+        console.log(parent);
+
+
+        class child extends parent{
+            start1()
+            {
+                console.log("Cgild Class is Started...");
+                super.start();
+                
+            }
+        }
+        
+    </script>
+
+</body>
+
+</html>

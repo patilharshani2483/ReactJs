@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        //Current Time
+        let nowTime=new Date();
+        console.log(nowTime);
+        //Current Year
+        let year=nowTime.getFullYear();
+        console.log("Current Year:",year);
+        //month +1
+        let month=String(nowTime.getMonth()+1);
+        console.log(month);
+         //04 format
+        let month1=String(nowTime.getMonth()+1).padStart(2,'0');
+        console.log(month1);
+        //day
+        let day=String(nowTime.getDate()).padStart(2,'0');
+        console.log("Day:",day);
+        //hours
+        let hours=String(nowTime.getHours()).padStart(2,'0');
+        console.log("hours:",hours);
+        //minutes
+        let minutes=String(nowTime.getMinutes()).padStart(2,'0');
+        console.log("Mintues:",minutes);
+        //seconds
+        let seconds=String(nowTime.getSeconds()).padStart(2,'0');
+        console.log("Seconds:",seconds);
+        //Complete Formatte Date
+        let formatedate=`${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        console.log("Formate Date",formatedate);
+        
+        
+        
+    </script>
+    
+</body>
+</html>

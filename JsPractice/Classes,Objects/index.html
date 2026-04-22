@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    //prototypes in js
+    A javaScript object is an entity having state and behavior(properties and method)
+    Js Objects have a special property called prototype
+    We can set prototype using__proto__
+
+
+    if object & protype have same method,objects method will be used
+
+    object ke sath hum method bhi use kr sakte he 
+
+    ek object ke andar dusari object aa rahi he is called prototype(by deafult)
+
+    prototype ka object refrence to any object
+
+
+    <script>
+        const obj={
+            name:"Harshani",
+            address:"surat",
+            no:9087656576767
+        }
+
+        console.log(obj);
+
+
+        const obje1={     //used the function and properties
+            Lname:"patil",
+            Fname:"Harshani",
+            address:"mumbai",
+            marks:100,
+            printMarks:function(){
+                console.log("marks=",marks);
+                
+            },
+
+        };
+
+        console.log(obje1);
+        
+        
+    </script>
+
+</body>
+</html>

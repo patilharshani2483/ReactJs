@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        let arr=["apple","mango","kiwi","blueberry","pineable"];
+        console.log(arr);
+
+
+        const employee={
+            calcTax(){
+                console.log("Tax Rate is 10%");
+                
+            },
+            // another way function
+            // calcTax2 function(){
+            //     console.log("Tax Rate is 10%");
+                
+
+            // }
+           
+            
+        };
+         console.log(employee);
+
+
+         //company me new employee aa rahe karan arjun 
+         const karanArjun1={
+            salary:500000,
+
+         };
+
+         console.log(karanArjun1);
+
+
+
+          const karanArjun2={
+            salary:500000,
+
+         };
+
+         console.log(karanArjun2);
+
+
+         //Set a Prototype
+         karanArjun1.__proto_=employee;
+         karanArjun2.__proto_=employee;
+       
+
+         
+        
+    </script>
+    
+</body>
+</html>

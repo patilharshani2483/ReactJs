@@ -1,0 +1,70 @@
+<!-- Function is block of resuable code and that perform the specific task,Function is set of instrsutions,js is event driven  -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function</title>
+    <script>
+
+     //Function Declration
+     function display()
+     {
+      console.log("Simply Function In Js");
+      
+     }
+     display();
+     //Local&Outer Variable in Function Scope
+     let cName="Tops Tech";//outer variable
+     function printUser(){
+      let uname="Harshani";//local variable
+      console.log("name=",uname);
+      console.log("Company Name=",cName);      
+
+     }
+
+     printUser();
+   //   console.log("name=",uname);------->Generate error undefine variable
+
+   //Function with Parameter
+   function addition(a,b){
+      let c=a+b;
+      console.log("addition=",c);
+      
+   }
+
+   addition(100,200);
+   addition(1,4);
+
+   //function with default parameter
+   function mul(a,b,c=1)
+   {
+      let m=a*b*c;
+      console.log(m);
+      
+   }
+
+   mul(2,4,5);
+   mul(45,7);
+
+   let num1=squareFind(12);
+
+
+   //Function Returning Value
+   function squareFind(num){
+            return num*num;
+        }
+
+
+   
+        console.log(num1);
+
+        console.log(squareFind(34));
+     
+
+    </script>
+ </head>
+ <body>
+    
+ </body>
+ </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+        const student = {
+            "Fname": "jenny",
+            "Lname": "Patil",
+            "address": "Surat",
+            phone: 9077654456,
+
+            callphone: function () {
+                console.log(this.phone);
+
+
+            }
+
+        }
+        console.log(student);
+
+
+
+        const Teacher={
+            "subject":"Java",
+            "name":"Ruchi Patil"
+        }
+        console.log(Teacher);
+
+        student.__proto__=Teacher;
+        console.log(student.subject);
+        
+
+        //How To Use:Prototype ka use object ko dusre object ki properties aur methods inherit karne ke liye hota hai.Matlab code reuse kar sakte hain.
+        
+
+    </script>
+
+</body>
+
+</html>

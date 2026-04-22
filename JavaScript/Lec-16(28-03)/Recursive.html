@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        // Recursive:function is call itself
+
+        function factfind(num)
+        {
+            if(num==1)
+           {
+            return 1;
+           }
+
+           f=num*factfind(num-1);
+           return f;
+
+        }
+
+        console.log(factfind(5));
+
+
+        //Rest Parameter EXample(...args)
+        function add(...args)
+        {
+            let sum=0;
+            for(i=0;i<args.length;i++)
+        {
+            sum=sum+args[i];
+        }
+
+        return sum
+        }
+        
+        console.log(add(1,2,2,9999));
+        
+
+        //Spred Syntax
+
+        //only return the list of arguments
+        console.log(Math.max(1,2));
+
+        //Not a valid in array
+        console.log(Math.max([1,2,3]));
+        //using array
+        let arr=[9,7,4];
+        console.log(Math.max(...arr));
+
+        let str='harshani';
+        console.log(Array.from(str));
+
+        const user={name:"Harshani",age:21};
+        const updatedUser={...user,city:"Surat"};
+
+        console.log(updatedUser);
+        
+        
+
+
+        
+        
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event_Handler</title>
+</head>
+<body>
+
+    <h1>Button Click Event</h1>
+    <button id="btn1">Click me</button>
+
+    <h1>Change text of input</h1>
+    <input type="text" name="" id="text1">
+
+    <h1>Key Press of TextBox</h1>
+    <input type="text" name="" id="text2">
+
+    <h1>Mouseover</h1>
+    <img src="one1.jpg" alt="" height="100px" width="100px" id="img1">
+
+
+    <script>
+    document.getElementById('btn1').addEventListener('click',function(){
+        alert("btn clicked");
+    })
+
+    document.getElementById('text1').addEventListener('change',function(){
+        console.log(this.value);
+        
+    })
+    </script>
+    
+</body>
+</html>

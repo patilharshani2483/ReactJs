@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .div {
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ul li {
+            display: inline-block;
+            text-align: center;
+            padding: 20px;
+
+        }
+
+        button {
+            background-color: peru;
+            color: whitesmoke;
+            font-weight: bolder;
+            font-size: 1.5em;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+            border: 2px solid black;
+            border-radius: 15px;
+        }
+
+        table{
+            background-color: lightgreen;
+            color: black;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-weight: bolder;
+            font-size: 1.5em;
+            border: 2px solid whitesmoke;
+            border-radius: 20px;
+            border:transparent;
+        }
+        table tr,th{
+            padding: 60px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        .modal-content {
+            margin-top: 5%;
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <table align="center" border="1" cellspacing="10px">
+
+        <div id="imgModal" class="modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img src="" alt="" class="modal-content" id="bigImage">
+        </div>
+
+        <div class="div">
+            <ul>
+                <li><button onclick="filterdata('all')">All</button></li>
+                <li><button onclick="filterdata('Books')">Books</button></li>
+                <li><button onclick="filterdata('Pen')">Pen</button></li>
+                <li><button onclick="filterdata('Phone')">Phone</button></li>
+                <li><button onclick="filterdata('Clothes')">Clothes</button></li>
+                <li><button onclick="filterdata('Footwear')">Footwear</button></li>
+
+            </ul>
+        </div>
+
+
+        <thead>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Image</th>
+        </thead>
+
+        <tbody id="prodata">
+
+        </tbody>
+    </table>
+
+    <script>
+        let products = [
+
+
+            {
+                "category": "Books",
+                "productName": "Java Programming Guide",
+                "price": 499,
+                "description": "Complete beginner to advanced guide for learning Java programming.",
+                "image": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                "category": "Books",
+                "productName": "Web Development Basics",
+                "price": 399,
+                "description": "Book covering HTML, CSS, and JavaScript fundamentals.",
+                "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+            },
+
+
+
+            {
+                "category": "Pen",
+                "productName": "Gel Ink Pen",
+                "price": 25,
+                "description": "Smooth writing gel pen suitable for daily use.",
+                "image": "https://images.pexels.com/photos/374906/pexels-photo-374906.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+
+            {
+                "category": "Pen",
+                "productName": "Premium Ball Pen",
+                "price": 15,
+                "description": "Simple and reliable ball pen for office and school work.",
+                "image": "https://images.pexels.com/photos/264606/pexels-photo-264606.jpeg?auto=compress&cs=tinysrgb&w=600"
+
+            },
+
+            {
+                "category": "Phone",
+                "productName": "Smartphone X Pro",
+                "price": 24999,
+                "description": "Powerful smartphone with high performance processor and great camera.",
+                "image": "https://images.pexels.com/photos/5050859/pexels-photo-5050859.jpeg?auto=compress&cs=tinysrgb&w=600"
+
+            },
+            {
+                "category": "Phone",
+                "productName": "Budget Android Phone",
+                "price": 11999,
+                "description": "Affordable smartphone with long battery life and smooth performance.",
+                "image": "https://images.pexels.com/photos/6078123/pexels-photo-6078123.jpeg?auto=compress&cs=tinysrgb&w=600"
+
+            },
+
+            {
+                "category": "Clothes",
+                "productName": "Cotton Casual T-Shirt",
+                "price": 499,
+                "description": "Comfortable cotton t-shirt perfect for everyday wear.",
+                "image": "https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=600"
+
+            },
+            {
+                "category": "Clothes",
+                "productName": "Denim Jeans",
+                "price": 1299,
+                "description": "Stylish slim-fit jeans suitable for casual outings.",
+                "image": "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg?auto=compress&cs=tinysrgb&w=600"
+            },
+
+            {
+                "category": "Footwear",
+                "productName": "Running Sports Shoes",
+                "price": 2499,
+                "description": "Comfortable shoes designed for running and sports activities.",
+                "image": "https://shop.teamsg.in/products/sg-glide-runing-sports-shoes-men-and-boys/media/images/1.jpg"
+
+            },
+            {
+                "category": "Footwear",
+                "productName": "Casual Sneakers",
+                "price": 1999,
+                "description": "Trendy sneakers perfect for daily casual wear.",
+                "image": "https://xelooks.com/products/comfortable-lace-up-sneakers-soft-attractive-lightweight-trendy-running-sports-shoes/media/images/1.jpg"
+            }
+
+        ];
+
+        // console.log(products);
+
+
+        function filterdata(cat) {
+            let filterArray;
+
+            if (cat === 'all') {
+                filterArray = products;
+            }
+
+            else {
+                filterArray = products.filter((item) => {
+                    return item.category === cat;
+                })
+            }
+
+            printTable(filterArray);
+        }
+
+
+        function printTable(data) {
+            let str = "";
+            data.forEach((item) => {
+                str += `
+            <tr>
+                <td>${item.productName}</td>
+                <td>${item.category}</td>
+                <td>${item.price}</td>
+                <td>${item.description}</td>
+                
+              <td>
+            <img src="${item.image}" width="80"
+            style="cursor:pointer"
+            onclick="showImage('${item.image}')">
+            </td>
+
+                </tr>
+                 `
+            })
+
+            document.getElementById("prodata").innerHTML = str;
+        }
+
+        printTable(products);
+
+
+        function showImage(src) {
+
+            document.getElementById('imgModal').style.display = "block";
+            document.getElementById('bigImage').src = src;
+        }
+
+
+        function closeModal() {
+            document.getElementById('imgModal').style.display = "none";
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

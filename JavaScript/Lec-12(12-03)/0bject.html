@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- you can use the both double quotes and single quotes in object -->
+    <script>
+        let user={
+            name:'harshani',
+            email:'h@gmail.com'
+        }
+
+        console.log(user);
+        console.log("Values:",Object.values(user));
+         console.log("keys",Object.keys(user));
+         console.log("entries",Object.entries(user));
+
+
+         //add the  new column new user
+         user.contact=9087654321;
+         user['address']='40 Mira Nagar Surat'
+         console.log(user);
+         
+         //myMap.set
+         let myMap=new Map();
+         myMap.set('name','harshani');
+         myMap.set(true,'true');
+
+         console.log(myMap);
+
+         console.log(myMap.get('name'));
+
+         console.log(myMap.entries());
+
+         //set
+         let myset=new Set();
+         myset.add('tst st');
+
+         console.log(myset);
+
+         //
+         let product={
+            pname:'laptop',
+            isAvil:true,
+            price:12000
+         }
+
+         let {isAvil,pname}=product;
+
+         console.log(isAvil==true?'product avavialble':'not');
+         
+         
+         
+         
+
+
+         
+
+        
+        
+        
+        console.log("-----------------User1-----------------------");
+
+        let user1={
+            name:"harshani",
+            email:"h@gmail.com"
+        }
+        
+        console.log(user1);
+        
+    </script>
+    
+</body>
+</html>

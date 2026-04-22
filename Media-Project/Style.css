@@ -1,0 +1,52 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+       font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+
+}
+
+
+
+.nav{
+    padding: 0px 100px;
+    background-color: palevioletred;
+    display: flex;
+    justify-content: space-around;
+    color: white;
+    height: 80px;
+    align-items: center;
+}
+
+.logo-div label{
+    
+   font-size: 2em;
+   font-weight: bolder;
+   
+    
+}
+
+
+.nav-items ul li{
+    width: 80px;
+    display: inline-block;
+
+}
+
+.nav-items li a{
+    color: white;
+}
+
+.nav-items li button{
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #000;
+    background: #fff; 
+    font-weight: 600;
+    /* ek j line ma aava mate txt */
+    white-space: nowrap;
+
+}

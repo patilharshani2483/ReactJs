@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Css Positions</title>
+    <style>
+
+/* extra margin reduce karva mate */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+        .main{
+            height: 400px;
+            width: 100%;
+            background-color: lightsalmon;
+            position: relative;
+            top: 200px;
+        }
+
+        .absolute-example{
+            position: absolute;
+            top: 100px;
+            left:50%;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div class="main">
+        <div class="absolute-example">
+            Absolute-example Inner Access
+        </div>
+    </div>
+    
+</body>
+</html>
+
+
+<!-- Realtive:position is change  Absoulate:Parent property according to child property set kare ,fixed :fixed the position-->

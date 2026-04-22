@@ -1,0 +1,14 @@
+-----------:Microservices:---------
+
+2 project banane he :1.quiz :8081
+                     java ,python,maths,c,react js
+                     quiz ke realted quisation
+     
+                     2.Question:8082
+
+abhi mujhe quiz ke according question chhahiye to me 1 port me dono chlane chahiye 
+2 Client :1 Server
+1 gateway banna he jisme 2 port ko mention krna he aur 1 port pe run hoge 
+
+
+

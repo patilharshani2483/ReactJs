@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- Event Listerner: 2 Types  1.inline handling 2.Js node.event=()=>{} :1 time pe ek hi event ko handle kr sakye he  iliye event listrnerr use -->
+     <!-- node.addEventListener(event,callback);
+     node.removeEventListener(event,callback)
+     Note:Callback  refrence should be same to remove
+     -->
+
+
+     <!-- callback:dusare function me as argumnet pass hota he  -->
+
+     <button id="btn1" onclick="console.log('hello')">btn1</button>
+     <div>This is a Box</div>
+
+
+     <script>
+        let btn1=document.querySelector("#btn1");
+        //add
+        btn1.addEventListener("click",(evt)=>{
+            console.log("button 1 was clicked");
+            // console.log(evt);
+            // console.log(evt.type);
+            
+            
+            
+        })
+
+         btn1.addEventListener("click",()=>{
+            console.log("button 1 was clicked-handler2");
+            
+        })
+
+
+       const handler3=btn1.addEventListener("click",()=>{
+            console.log("button 1 was clicked-handler3");
+            
+        })
+
+          btn1.addEventListener("click",()=>{
+            console.log("button 1 was clicked-handler4");
+            
+        })
+
+        //remove
+        btn1.removeEventListener("click",handler3);
+            
+      
+     </script>
+</body>
+
+</html>

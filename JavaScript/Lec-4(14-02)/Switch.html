@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch_Statement</title>
+    <style>
+        body{
+            background-color: palevioletred;
+            color: black;
+            font-size: 2em;
+            margin-top: 100px;
+        }
+    </style>
+    <script>
+        function calc(op){
+            let num1=document.getElementById('num1').value;
+            let num2=document.getElementById('num2').value;
+
+            console.log(typeof(num1));
+            //String To Number Conversion
+            num1=Number(num1);
+            num2=Number(num2);
+
+
+            switch(op){
+                case '+':
+                    alert(`Addition =${num1+num2}`);
+                break;
+
+                 case '-':
+                    alert(`Subtraction =${num1-num2}`);
+                break;
+
+                 case '*':
+                    alert(`Multiplication =${num1*num2}`);
+                break;
+
+                 case '/':
+                    alert(`Division =${num1/num2}`);
+                break;
+
+                default:
+                    alert("invalid choice");
+
+            }
+            
+
+        }
+    </script>
+</head>
+<body>
+
+
+    <fieldset>
+        <legend>Calculator</legend>
+        <label for="">Enter Num1</label>
+        <input type="text" id="num1">
+        <br><br>
+        <label for="">Enter Num2</label>
+        <input type="text" id="num2">
+        <br><br>
+        <button onclick="calc('+')">+</button>
+        <button onclick="calc('-')">-</button>
+        <button onclick="calc('*')">*</button>
+        <button onclick="calc('/')">/</button>
+
+
+
+    </fieldset>
+    
+</body>
+</html>

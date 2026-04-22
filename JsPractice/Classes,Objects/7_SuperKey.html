@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        class Person{
+            constructor(name){
+            
+            }
+
+            eat(){
+                console.log("eat");
+                
+            }
+        }
+
+
+        class Enginner extends Person{
+            constructor(name){
+                super(name);//to invoke parent class constructor
+            }
+
+            work()
+            {
+                super.eat();
+                console.log("solve problems,build something");
+                
+            }
+        }
+
+        let engObj=new Enginner("Harshani");
+    </script>
+    
+</body>
+</html>

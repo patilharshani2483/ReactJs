@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+
+        class User {
+            constructor(name, email) {
+                this.name;
+                this.email;
+            }
+
+            viewData() {
+                console.log("data=", DATA);
+
+            }
+        }
+        class Admin extends User {
+            constructor(name,email){
+                super(name,email);
+            }
+            editData() {
+                DATA = "some new value";
+            }
+
+        }
+
+        let admin1=new Admin("admin","admin@gmail.com");
+
+    </script>
+
+</body>
+
+</html>

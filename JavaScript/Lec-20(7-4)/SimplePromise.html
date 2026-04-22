@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+          #all{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap:15px;
+            padding: 20px;
+
+        }
+        .card{
+            background-color: lightskyblue;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 3px 8px rgba(0, 0,0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align: center;font-family: Verdana, Geneva, Tahoma, sans-serif;font-size: 2em;background-color: palevioletred;padding: 10px;">AllData</h1>
+
+    <div id="all"></div>
+
+
+    <script>
+
+//console log
+        // const user=new Promise((reslove,reject)=>{
+        //     fetch('https://jsonplaceholder.typicode.com/todos')
+        //     .then((res)=>res.json())
+        //     .then((result)=>reslove(result))
+        //     .catch((error)=>reject(error))
+        // })
+
+
+        // user.then((data)=>{
+        //     console.log('success',data);
+            
+        // })
+
+        // .catch((error)=>{
+        //     console.log('error');
+            
+        // })
+
+        // .finally(()=>{
+        //     console.log('done');
+            
+        // })
+
+
+        fetch('https://jsonplaceholder.typicode.com/todos')
+            .then((res)=>res.json())
+            .then(data=>{
+                const all=document.getElementById('all');
+
+                data.forEach(user=>{
+                    const div=document.createElement("div");
+                    div.classList="card";
+
+
+                    div.innerHTML=`
+
+                    <h2>UserId : ${user.userId}</h2>
+                    <h3>Id :${user.id}</h3>
+                    <p>Title : ${user.title}</p>
+                    <p>Completed : ${user.completed}</p>
+
+                    `;
+
+                    all.appendChild(div);
+                });
+            })
+
+            .catch((error)=>{
+                console.log('error');
+                
+            })
+
+    
+    </script>
+    
+</body>
+</html>

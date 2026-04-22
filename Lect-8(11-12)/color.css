@@ -1,0 +1,131 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body{
+    background: #ffffff;
+    padding: 40px 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+}
+
+.container{
+    width:90%;
+    max-width: 1300px;
+}
+
+
+h2.title{
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+.cards{
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card{
+    width:350px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+    
+}
+
+.card bg-blue-lighter :hover{
+    /* transform: translate(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0,0, 0.1); */
+    background-color: palevioletred;
+    color: white;
+
+}
+
+.card h3{
+    font-size: 32px;
+    font-weight: 700;
+    color: #0066cc;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.card p{
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 18px;
+}
+.link-btn{
+    font-size: 15px;
+    color: #1455ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.arrow{
+    margin-left: 5px;
+}
+
+
+
+
+/* hover the effect */
+.card{
+    padding: 40px 30px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover{
+    transform: translate(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h3:hover{
+
+    color: white;
+
+}
+.card p:hover{
+    color: white;
+}
+
+
+.bg-blue-light {
+    background: #d9f4ff;
+}
+
+.bg-blue-lighter {
+    background: #e8f1ff;
+}
+
+.bg-purple-light {
+    background: #f5e8ff;
+}
+.bg-blue-light:hover{
+    background-color: #00b6d9;
+}
+
+.bg-blue-lighter:hover{
+    background-color: lightpink;
+}
+
+.bg-purple-light:hover{
+    background-color: aqua;
+}
+
+
+
+
+

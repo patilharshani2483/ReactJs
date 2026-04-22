@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .box{
+            height: 100px;
+            width: 100px;
+            background-color: cadetblue;
+            margin: 100px;
+        }
+
+        #box-1:hover{
+            transform: rotate(45deg);
+        }
+
+        #box-2:hover{
+            transform: scale(2);
+          }
+
+        #box-3:hover{
+            transform: skew(30deg);
+        }
+
+        #box-5:hover{
+            transform: rotateX('angle');
+        }
+
+        #box-4{
+            position: absolute;
+            transition-property:transform;
+            transition-duration: 3s;
+            transition-delay: 3s;
+            transition-timing-function: linear;
+        }
+
+      /* transition  */
+      #box-4:hover{
+        transform: rotate(45deg);
+      }
+
+    </style>
+</head>
+<body>
+
+
+    
+</body>
+<!-- transform -->
+ <div class="box" id="box-1">BOX1</div>
+ <div class="box" id="box-2">BOX2</div>
+ <div class="box" id="box-3">BOX3</div>
+ <div class="box" id="box-5">BOX5</div>
+ 
+ 
+
+ <!-- transition -->
+
+ <div class="box" id="box-4">BOX4</div>
+
+</html>

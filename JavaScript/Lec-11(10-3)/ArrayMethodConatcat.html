@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="demo"></p>
+
+    <script>
+        // ConcatArray
+        
+
+        let arr=['orange','bananan','watermallon','guava'];
+        let concatArray=['pineaple','mango','chiku','blueberry','kiwi'].concat(arr);
+        console.log(concatArray);
+
+        let result=document.getElementById("demo").innerHTML=concatArray;
+
+      //convert the capital array
+     let capitalArray=arr.forEach((item,i,arr)=>{
+        console.log(item.toUpperCase());
+        
+     });
+
+
+     //find the sume of the array
+     let salaryArray=[200000,900000,700000,566666,9000];
+     
+        let sum=0;
+        salaryArray.forEach((sal,i,salaryArray)=>{
+            sum=sum+sal;
+        })
+     
+     console.log("sum of the salary:"+sum);
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+
+        function IsAdmin(){
+
+            let Role=prompt("Enter Role");
+
+            if(Role=="User")
+        {
+            alert("User Registration Is SuccessFully");
+        }
+
+        else if(Role=="Admin")
+        {
+            alert("Admin Login SuccessFully");
+        }
+        else{
+            alert("Unauthorized Access");
+        }
+        }
+
+
+    </script>
+</head>
+
+<body>
+
+    <button ondblclick="IsAdmin()">IsAdmin</button>
+    
+</body>
+</html>

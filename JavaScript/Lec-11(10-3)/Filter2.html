@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: lightgreen;
+        }
+        .div{
+            margin:10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ul li{
+            display: inline-block;
+        }
+
+        button{
+            background-color: aquamarine;
+            color:peru;
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 10px;
+            font-weight: bolder;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+        }
+
+        button:hover{
+            background-color: palevioletred;
+            color: blueviolet;
+        }
+
+        table{
+
+            background-color:lightpink;
+            border: 2px solid black;
+            border-radius: 5px;
+
+        }
+        
+
+    </style>
+</head>
+
+<body>
+
+    <table align="center" border="1" cellspacing="10px">
+        <div class="div">
+            <ul>
+                <li><button onclick="filterproducts('all')">All</button></li>
+                <li><button onclick="filterproducts('Books')">Books</button></li>
+                <li><button onclick="filterproducts('Furniture')">Furniture</button></li>
+                <li><button onclick="filterproducts('Grocery')">Grocery</button></li>
+                <li><button onclick="filterproducts('Sports')">Sports</button></li>
+                <li><button onclick="filterproducts('Toys')">Toys</button></li>
+            </ul>
+        </div>
+
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>categoryName</th>
+                <th>Price</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="prodata">
+
+        </tbody>
+
+    </table>
+
+
+    <script>
+        let products = [{
+
+            categoryName: "Books",
+            Pname: "Java Programming",
+            price: 500,
+            description: "Learn Java easily"
+        },
+
+        {
+            categoryName: "Books",
+            Pname: "JavaScript Guide",
+            price: 600,
+            description: "Complete JS book"
+        },
+
+        {
+            categoryName: "Furniture",
+            Pname: "Chair",
+            price: 2000,
+            description: "Comfortable chair"
+        },
+
+        {
+            categoryName: "Furniture",
+            Pname: "Table",
+            price: 4000,
+            description: "Wooden table"
+        },
+
+        {
+            categoryName: "Grocery",
+            Pname: "Rice",
+            price: 60,
+            description: "1kg rice packet"
+        },
+
+        {
+            categoryName: "Grocery",
+            Pname: "Sugar",
+            price: 45,
+            description: "1kg sugar"
+        },
+
+        {
+            categoryName: "Sports",
+            Pname: "Cricket Bat",
+            price: 1500,
+            description: "Professional bat"
+        },
+
+        {
+            categoryName: "Sports",
+            Pname: "Football",
+            price: 900,
+            description: "Standard football"
+        },
+
+        {
+            categoryName: "Toys",
+            Pname: "Toy Car",
+            price: 500,
+            description: "Kids toy car"
+        },
+
+        {
+            categoryName: "Toys",
+            Pname: "Doll",
+            price: 700,
+            description: "Beautiful doll"
+        }
+
+        ];
+
+        console.log(products);
+
+
+        function filterproducts(cat) {
+            let filterArray;
+
+            if (cat === "all") {
+                filterArray = products;
+            }
+            else {
+                filterArray = products.filter((item) => {
+                    return item.categoryName === cat;
+                });
+            }
+
+            printTable(filterArray);
+        }
+
+
+        function printTable(data) {
+            let str = "";
+
+            data.forEach((item) => {
+                str += `
+        <tr>
+            <td>${item.Pname}</td>
+            <td>${item.categoryName}</td>
+            <td>${item.price}</td>
+            <td>${item.description}</td>
+
+            </tr> 
+                `
+
+                
+            });
+            document.getElementById("prodata").innerHTML=str;
+        }
+
+        printTable(products);
+
+    </script>
+
+</body>
+
+</html>

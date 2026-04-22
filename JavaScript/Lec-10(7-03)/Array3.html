@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1 id="result"></h1>
+    <script>
+
+        let name=["harshani","vishu","ket","ritu","heelo"];
+        console.log(name);
+
+        //completly delete nhi krta usme empty aata he us index pe vo index direct remove ho jati he uspe dusari index shift nhi hoti
+        // delete(name[2]);
+        // console.log(name);
+
+        //remove 1 index
+        console.log("------Splice Method-------------");
+        
+        name.splice(1,2);
+        console.log(name);
+
+        //splice : (startindex,deleted index,add the index);
+        name.splice(2,1,"priya");
+        console.log(name);
+        
+
+       //2 index se start hoga after this 2 index ko delete krke uspe replace karega
+        let fruits=["mango","banana","kiwi","pinaple","blueberry"];
+        console.log(fruits);
+        fruits.splice(2,1,"watermallon");
+        console.log(fruits);
+
+        //update element at any position
+        console.log("--------Update the fruits---------");
+        fruits.splice(2,1,"chicku");
+        console.log(fruits);
+
+        //ForEach Loop
+        console.log("---------foreach loop----------");
+        
+        fruits.forEach(function(item,i,fruits){
+            console.log(i);
+            console.log(item.toUpperCase());
+            
+            
+        })
+
+        document.getElementById('result').innerText=fruits;
+
+
+        //indexof
+        console.log("========indexof=========");
+        
+        console.log(fruits.indexOf('kiwi'));
+        console.log(fruits.indexOf('chicku'));
+        console.log(fruits.indexOf('blueberry'));
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+    </script>
+</body>
+</html>

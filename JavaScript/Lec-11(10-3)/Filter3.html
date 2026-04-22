@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter</title>
+
+    <style>
+        .div {
+            display: flex;
+            margin: 20px;
+            justify-content: center;
+        }
+
+        ul li {
+            display: inline-block;
+        }
+
+        button {
+            background-color: goldenrod;
+            color: blueviolet;
+            font-size: 1.5em;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bolder;
+            border: 2px solid black;
+            border-radius: 4px;
+            padding: 5px;
+        }
+
+
+        /* modal */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        .modal-content {
+            margin-top: 5%;
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        body{
+            background-color: lightpink;
+
+        }
+
+        table {
+            border: 2px solid black;
+
+        }
+
+        table tr th{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding: 20px;
+
+        }
+
+        .modal{
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top:0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            text-align: center;
+        }
+
+        .modal-content{
+            margin-top: 5%;
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .close{
+            position: absolute;
+            top:20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+       
+         table {
+            border: 2px solid black;
+
+        }
+
+        table tr th{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            padding: 20px;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <table align="center" border="1" cellspacing="10px">
+
+        <!-- image model -->
+        <div id="imgModal" class="modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="bigImage">
+        </div>
+
+        <div class="div">
+            <ul>
+                <li><button onclick="filterProducts('all')">All</button></li>
+                <li><button onclick="filterProducts('Saree')">Saree</button></li>
+                <li><button onclick="filterProducts('Kurti')">Kurti</button></li>
+                <li><button onclick="filterProducts('Lehenga')">Lehenga</button></li>
+                <li><button onclick="filterProducts('Dupatta')">Dupatta</button></li>
+                <li><button onclick="filterProducts('Blouse')">Blouse</button></li>
+            </ul>
+        </div>
+
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>CategoryName</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+
+        <tbody id="prodata">
+
+        </tbody>
+    </table>
+
+
+    <script>
+
+        let eCommrace =
+
+
+            [
+                {
+                    "category": "Saree",
+                    "productName": "Kesar Silk Saree",
+                    "price": 2499,
+                    "description": "Elegant silk saree with traditional golden zari border perfect for weddings and festive occasions.",
+                    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c"
+                },
+                {
+                    "category": "Saree",
+                    "productName": "Royal Banarasi Saree",
+                    "price": 3999,
+                    "description": "Premium Banarasi saree featuring rich patterns and luxurious fabric.",
+                    image: "images/BanarasiSaree.jpg"
+                },
+                {
+                    "category": "Kurti",
+                    "productName": "Floral Cotton Kurti",
+                    "price": 899,
+                    "description": "Lightweight cotton kurti with beautiful floral print suitable for daily wear.",
+                    image: "images/kurti.png"
+                },
+                {
+                    "category": "Lehenga",
+                    "productName": "Bridal Red Lehenga",
+                    "price": 8999,
+                    "description": "Heavy embroidered bridal lehenga with detailed handwork and premium fabric.",
+                    image: "images/Bridall.png"
+                },
+                {
+                    "category": "Dupatta",
+                    "productName": "Chiffon Party Dupatta",
+                    "price": 499,
+                    "description": "Soft chiffon dupatta with light embroidery perfect for party outfits.",
+                    image: "images/dupatta.png"
+                },
+                {
+                    "category": "Saree",
+                    "productName": "Linen Handloom Saree",
+                    "price": 1899,
+                    "description": "Comfortable handloom linen saree designed for a modern elegant look.",
+                    image: "images/sarree.png"
+                },
+                {
+                    "category": "Kurti",
+                    "productName": "Designer Anarkali Kurti",
+                    "price": 1499,
+                    "description": "Stylish Anarkali kurti with detailed embroidery ideal for festive events.",
+                    image: "images/anarkali.png"
+                },
+                {
+                    "category": "Lehenga",
+                    "productName": "Pastel Wedding Lehenga",
+                    "price": 7499,
+                    "description": "Trendy pastel color lehenga with elegant thread embroidery.",
+                    image: "images/lengha1.png"
+                },
+                {
+                    "category": "Blouse",
+                    "productName": "Embroidered Silk Blouse",
+                    "price": 799,
+                    "description": "Beautiful silk blouse with intricate embroidery to pair with sarees.",
+                    image: "images/slikbluse.png"
+
+                },
+                {
+                    "category": "Saree",
+                    "productName": "Designer Georgette Saree",
+                    "price": 2299,
+                    "description": "Flowy georgette saree with stylish modern design perfect for parties.",
+                    image: "images/Saree1.png"
+                }
+            ]
+
+        // console.log(eCommrace);
+
+        function filterProducts(cat) {
+            let filterArray;
+
+            if (cat === 'all') {
+                filterArray = eCommrace;
+            }
+
+            else {
+                filterArray = eCommrace.filter((item) => {
+
+                    return item.category === cat;
+                });
+            }
+
+            printTable(filterArray);
+        }
+
+        //  // <td><img src="${item.image}" width="80"></td>
+
+
+function printTable(data) {
+    let str = "";
+
+    data.forEach((item) => {
+
+        str += `
+        <tr>
+            <td>${item.productName}</td>
+            <td>${item.category}</td>
+            <td>${item.price}</td>
+            <td>${item.description}</td>
+
+            <td>
+            <img src="${item.image}" width="80"
+            style="cursor:pointer"
+            onclick="showImage('${item.image}')">
+            </td>
+
+        </tr>
+        `
+    });
+
+    document.getElementById("prodata").innerHTML = str;
+}
+        printTable(eCommrace);
+
+        // image function
+
+        function showImage(src) {
+            document.getElementById("imgModal").style.display = "block";
+            document.getElementById("bigImage").src = src;
+        }
+
+        function closeModal() {
+            document.getElementById("imgModal").style.display = "none";
+        }
+    </script>
+
+
+
+</body>
+
+</html>

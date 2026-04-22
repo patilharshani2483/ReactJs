@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- therory -->
+    <!-- <h1>Add the new Elemnts</h1>
+    <h2>Insert Elements</h2>
+    <hr>
+    <ul>
+        <li>node.append(el) //adds at the end of the node(inside)</li>
+        <li>node.prepend(el) //adds at the start of node(inside)</li>
+        <li>node.before(el) //adds before the node(outside)</li>
+        <li>node.after(el) //adds after the node(outside)</li>
+    </ul>
+
+    <li>Delete Element</li>
+    <h3>node.remove() //removes the node</h3> -->
+    
+
+    <!-- Practical -->
+
+    <div>Hello i am Harshani Patil</div>
+    <ul>List</ul>
+    <li>Item1</li>
+    <li>Item2</li>
+    <li>Item3</li>
+    <li>Item4</li>
+    <p>This is para</p>
+    <!-- <button>Click me</button> -->
+
+
+
+    <script>
+        let newBtn=document.createElement("button");
+        newBtn.innerText="Click Me";
+        console.log(newBtn);
+
+
+        // end me add krne ke liye
+        let div=document.querySelector("div");
+        // div.append(newBtn); //end me 
+        // div.prepend(newBtn);//Starting me
+        div.before(newBtn);//before  div add hoga
+        div.after(newBtn);//after div add hoga
+
+
+        //add the some text
+        let newHeading=document.createElement("h1");
+        newHeading.innerHTML="<i>Hi Java Developer</i>";
+
+        document.querySelector("body").prepend(newHeading);
+
+        //delete
+        let para=document.querySelector("p"); //access krne ke liye
+        para.remove();
+        
+        
+     //learn the mdn document remove child append child
+        
+    </script>
+
+</body>
+</html>

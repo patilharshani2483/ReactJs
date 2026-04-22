@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Shadow Examples</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+.wrapper{
+    width: 80%;
+    margin: 40px auto;
+    border: 3px solid #7a42ff;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+h2{
+    text-align: center;
+    font-size: 30px;
+}
+
+.boxes{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+.box{
+    width: 150px;
+    height: 150px;
+    background: white;
+    border-radius: 20px;
+}
+
+
+.box1{
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+
+.box2{
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+
+.box3{
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.4);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+    <h2>CSS Box-shadow examples</h2>
+
+    <div class="boxes">
+        <div class="box box1"></div>
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+    </div>
+</div>
+
+</body>
+</html>

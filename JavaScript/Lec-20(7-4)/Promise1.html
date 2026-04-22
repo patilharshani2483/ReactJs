@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        const res=new Promise((reslove,reject)=>{
+            fetch('https://jsonplaceholder.typicode.com/photos')
+            .then((res)=>res.json())
+            .then((result)=>reslove(result))
+            .catch((error)=>reject(error))
+        })
+
+        res.then((data)=>{
+            console.log('success',data);
+            
+        })
+
+
+        .catch((error)=>{
+            console.log('error',error);
+            
+        })
+
+        .finally(()=>{
+            console.log('finally');
+            
+        })
+
+        
+    </script>
+</body>
+</html>

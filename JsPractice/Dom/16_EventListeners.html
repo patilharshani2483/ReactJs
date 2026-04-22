@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- Event Listerners:aesa function he ki always event ko listen krte he ki event kab aayega kab aayega and jese hi atta he vo apna kam excaute kr deta he 
+    node,addEventListenser(event,callback);
+
+    node.removeEventListenser(event,callback);
+    Note:The Callback Reference should be same to remove -->
+
+
+    <!-- Inline handling: in html code  :bhut jyada bulky ho jata 
+      js handling:node.event=()=>{} :ek time ek hi function ko likh ke event ko handle kr sakte he
+
+      better way:Event ko handle krne ke liye Event Listerners
+
+      1 Event=Many Listeners Possible
+      callback :function ,handler
+      <!--  -->
+
+      <button id="btn">Click Here</button>
+
+      <div class="div">
+        This is My Era
+      </div>
+
+
+<script>
+
+
+    let btn=document.querySelector("#btn");
+
+    btn.addEventListener("click",(evt)=>{
+        console.log("Button Was Clicked");
+        console.log(evt);
+        
+         console.log(evt.type);
+            console.log(evt.type); 
+            console.log(evt.clientX,evt.clientY);
+        
+    });
+
+    btn.addEventListener("click",()=>{
+        console.log("Button Was Clicked with Handler2");
+        
+    });
+
+
+    const Handler3 =()=>{
+        console.log("Button Was Clicked with Handler3");
+        
+    };
+
+
+     btn.addEventListener("click",()=>{
+        console.log("Button Was Clicked with Handler4");
+        
+    });
+
+
+    //Remove Listerners
+
+    btn.addEventListener("click",Handler3);
+
+    btn.removeEventListener("click",Handler3); 
+
+   
+
+
+</script>
+    
+</body>
+</html>

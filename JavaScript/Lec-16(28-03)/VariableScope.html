@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    Block scope:let const
+    let :not redclared,can be updated,use
+    const:not redlared and not redefined ,fix value
+
+    function scope :var  refdined,redeclare,updated,use avoid
+
+    <script>
+
+        function printNum(){
+            let num=123;
+            if(num% 2 == 0)
+            {
+                let msg="even";
+
+            }
+            else{
+                let msg="odd";
+            }
+
+            console.log(msg); //cannot access boz the msg is local variable
+            
+
+        }
+
+
+        function printNum1()
+        {
+            let num=123;
+            if(num%2==0)
+        {
+            var msg="even";
+        }
+        else{
+            var msg="odd";
+        }
+
+        console.log(msg);
+        
+        }
+
+
+        function outerFunction(x,y)
+        {
+            return function innerFunction()
+            {
+                let s=x=y;
+                console.log('addition=',s);
+                
+            }
+        }
+
+
+        let inncall=outerFunction(100,200)
+        console.log(inncall);
+        inncall();
+
+        
+printNum();
+printNum1();        
+
+    </script>
+    
+</body>
+</html>

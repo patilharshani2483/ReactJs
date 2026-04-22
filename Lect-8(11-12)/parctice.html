@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolors Tools Section</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body{
+            background: #ffffff;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1300px;
+        }
+
+        h2.title{
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #444;
+            letter-spacing: 1px;
+        }
+
+        .cards{
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card{
+            width: 350px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3{
+            font-size: 32px;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .card p{
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .link-btn{
+            font-size: 15px;
+            color: #1455ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .arrow{
+            margin-left: 5px;
+        }
+
+        /* Card background colors */
+        .bg-blue-light{ background: #d9f4ff; }
+        .bg-blue-lighter{ background: #e8f1ff; }
+        .bg-purple-light{ background: #f5e8ff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h2 class="title">OUR TOOLS, LOVED BY MILLIONS</h2>
+
+        <div class="cards">
+
+            <div class="card bg-blue-light">
+                <h3>Palette<br>Generator</h3>
+                <p>Create beautiful color schemes in seconds with the worldwide loved palette tool. Just hit the spacebar!</p>
+                <a href="#" class="link-btn">START THE GENERATOR <span class="arrow">→</span></a>
+            </div>
+
+            <div class="card bg-blue-lighter">
+                <h3>Explore<br>Palettes</h3>
+                <p>Get inspired by thousands of beautiful color schemes. Search by colors, styles, topics or hex values.</p>
+                <a href="#" class="link-btn">EXPLORE 10M+ PALETTES <span class="arrow">→</span></a>
+            </div>
+
+            <div class="card bg-purple-light">
+                <h3>Image<br>Picker</h3>
+                <p>Extract beautiful colors from your photos and turn them into palettes for your projects.</p>
+                <a href="#" class="link-btn">LAUNCH THE IMAGE PICKER <span class="arrow">→</span></a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

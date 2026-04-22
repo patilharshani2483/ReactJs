@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <!-- We are Given array of marks of students.Filter out of the marks of students that scrored 90+ -->
+        <script>
+            let studentMarks=[90,87,76,54,45,34,78,21,99,100];
+            console.log(studentMarks);
+
+           let result= studentMarks.filter((val)=>{
+                return val>90;
+            })
+
+            console.log(result);
+
+
+            console.log("---------Another New-----------");
+            
+            let marks=[23,4,5,67,77, 88,99];
+            console.log(marks);
+
+           let final=  marks.filter((val)=>{
+                return val<90;
+            })
+
+            console.log(final);
+            
+            
+            
+        </script>
+</body>
+</html>

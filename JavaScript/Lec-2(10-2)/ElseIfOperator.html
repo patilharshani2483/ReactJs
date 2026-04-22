@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function rolePermission()
+        {
+            let userRole=prompt("Enter Your Role")
+
+            if(userRole=="student")
+        {
+            alert("Upload the Assignment,and download the change the profile");
+        }
+
+        else if(userRole=="faculty")
+        {
+            alert("Student all data mange ,attendance ,lecture manage");
+        }
+
+        else if(userRole=="parents")
+        {
+            alert("pay the fess")
+        }
+        else
+        {
+            alert("unauthorized access");
+        }
+
+        }
+    </script>
+</head>
+<body>
+
+    <button onclick="rolePermission()">Role Mangement</button>
+    
+</body>
+</html>

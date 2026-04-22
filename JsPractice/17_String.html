@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- String is Sequence of characters used to represent text -->
+    <script>
+
+        // Create String
+        let str="Harshani Patil";
+        console.log(str);
+        console.log(str[5]);
+        
+        // str.length
+
+        //str.indexof
+
+        // Template Literals :a way to have embedded expressions in strings
+        // `This is a template literal`
+        //String ke sath variable ke sath likh sakte he 
+
+        let sentense=`This is a template literal`;
+        console.log( typeof sentense);
+
+        let obj={
+            item:"pen",
+            price:10,
+
+        };
+
+        let output=`The Cost of ${obj.item} is ${obj.price} rupess`;
+        console.log(output);
+        
+
+        console.log("The Cost Of",obj.item, "is",obj.price); //isako single string banane ke liye use hota he Template Literal
+
+        
+        
+    
+        
+
+        //String interpolation:To Create Strings By doing substitution of placeholders
+        // `string text ${expression}string text`
+        //Temaplte literal ke andar placeholder add krne ke liye
+
+         let specialString=`This is a template literal ${1+2+3}`;
+         console.log(typeof specialString);
+
+
+         //Template Literal with Escape \n,\t:tab ka space
+
+         console.log("Harshani \n patil");
+         
+
+
+        
+
+
+
+
+        
+
+
+
+    </script>
+    
+
+
+
+</body>
+</html>

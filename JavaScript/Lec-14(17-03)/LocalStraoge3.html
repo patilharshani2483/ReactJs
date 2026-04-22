@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div id="data"> </div>
+
+    <script>
+
+
+        localStorage.setItem('subject', 'Java');
+        let Rsubject = localStorage.getItem('subject')
+        console.log(Rsubject);
+
+
+        localStorage.setItem('version', '1900');
+        let Rversion = localStorage.getItem('version');
+        console.log(Rversion);
+
+
+        localStorage.setItem('price', '1200');
+        let Rprice = localStorage.getItem('price');
+        console.log(Rprice);
+        let index=localStorage.key(2);
+        console.log("index of 2:",index);
+        
+
+        data.innerHTML = ` 
+        subject: ${Rsubject} <br>
+        version: ${Rversion} <br>
+        price: ${Rprice}
+    `;
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

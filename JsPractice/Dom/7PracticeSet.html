@@ -1,0 +1,58 @@
+<!-- Create 3 divs with common class name-"box".Access them&add some unique text to each of them -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            .box{
+                height: 100px;
+                width:100px;
+                border: 1px solid black;
+                background-color: pink;
+                margin: 20px;
+                text-align: center;
+        
+
+            }
+    </style>
+</head>
+<body>
+
+  
+     <h2>Hello JavaScript</h2>
+        <div class="box">First</div>
+        <div class="box">Second</div>
+        <div class="box">Third</div>
+
+    <script>
+
+    let divs=document.querySelectorAll(".box");
+    console.log(divs[0]);
+    divs[0].innerText="new Unique  value is 0";
+    divs[1].innerText="new Unique  value is 1";
+    divs[2].innerText="new Unique  value is 2";
+
+    // using loop
+    for(div of divs){
+        console.log(div);
+         console.log(div.innerText);
+        
+    }
+
+
+    //perfact loop
+    console.log("Final Loop");
+    
+    let idx=1;
+    for(div of divs)
+    {
+        div.innerText=`new unique value ${idx}`;
+        idx++;
+    }
+    
+
+    </script>    
+</body>
+</html>

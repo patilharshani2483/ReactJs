@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cat Rain Upwards</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(#111, #444);
+    }
+
+    .cat {
+      position: absolute;
+      width: 80px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+const cats = [];
+const speed = 2;   // upar jaane ki speed
+
+function createCat() {
+  const cat = document.createElement("img");
+  cat.src = "https://cdn-icons-png.flaticon.com/512/616/616408.png";
+  cat.className = "cat";
+
+  cat.x = Math.random() * window.innerWidth;
+  cat.y = window.innerHeight + Math.random() * 200;
+  cat.rotate = Math.random() * 360;
+  cat.spin = Math.random() * 4 - 2;
+
+  document.body.appendChild(cat);
+  cats.push(cat);
+}
+
+// 🔁 bhut sari cats generate hongi
+setInterval(createCat, 200);
+
+function animate() {
+  for (let i = 0; i < cats.length; i++) {
+    const c = cats[i];
+
+    c.y -= speed;        // ⬆️ niche se upar
+    c.rotate += c.spin;
+
+    c.style.transform =
+      `translate(${c.x}px, ${c.y}px) rotate(${c.rotate}deg)`;
+
+    // screen ke bahar chali jaye to remove
+    if (c.y < -100) {
+      c.remove();
+      cats.splice(i, 1);
+      i--;
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

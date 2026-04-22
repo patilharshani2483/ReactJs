@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body{
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <form method="post">
+              <h1>Form Registration</h1>
+
+              <label for="">Username</label>
+              <input type="text" id="uname">
+              <p id="er-uname" style="color: red;display: none;"></p>
+
+              <br><br>
+
+              <label for="">Email</label>
+              <input type="text" id="email">
+              <p id="er-email" style="color: red;display: none;"></p>
+
+              <br><br>
+
+              <label for="">Password</label>
+              <input type="text" id="password">
+               <div class="pbox" id="pbox" style="display: none;">
+                <p id="para-1">At-Least One LowerCase(a-z)</p>
+                <p id="para-2">At-Least One UpperCase(A-Z) </p>
+                <p id="para-3">Min 8 Characters</p>
+                <p id="para-4">Special Symbols</p>
+                <p id="para-5">0-9</p>
+            </div>
+              <br><br>  
+
+              <button type="button" onclick="reg()">Submit</button>
+        </form>
+    </div>
+
+
+    <script>
+
+        function reg(){
+
+            let password=document.getElementById('password');
+            password.addEventListener('focus',function(){
+                document.getElementById('pbox').style.display="block";
+            })
+
+
+             function validateEmail(email) {
+                let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+                }
+
+        let Username=document.getElementById('uname').value;
+        let errorUsername=document.getElementById('er-uname');
+
+        if(Username == "")
+        {
+            errorUsername.style.display="block";
+            errorUsername.innerText="Username required";
+
+        }
+        else{
+            errorUsername.style.display="none";
+        }
+
+
+        //email
+
+        let email=document.getElementById('email').value;
+        let errorEmail=document.getElementById('er-email');
+
+        if(email == "")
+        {
+            errorEmail.style.display="block";
+            errorEmail.innerText="Email required";
+        }
+        else if(!validateEmail == ""){
+            errorEmail.style.display="block";
+            errorEmail.innerText="Enter Valid Email Ex.java@gmail.com";
+
+        }
+
+        else{
+            errorEmail.style.display="none";
+        }
+
+
+        //Password
+
+        password.addEventListener('keyup',function(e){
+            let value=e.target.value;
+            console.log(value);
+
+
+           if(/^(?=.*[A-Z]).+$/.test(value))
+            {
+            document.getElementById('para-2').style.color="green"
+                }
+            else
+            {
+            document.getElementById('para-2').style.color="red"
+            }
+
+            if(/^(?=.*[a-z]).+$/.test(value))
+            {
+            document.getElementById('para-1').style.color="green"
+            }
+           else
+           {
+            document.getElementById('para-1').style.color="red"
+            }
+
+            if(/^(?=.*[0-9]).+$/.test(value)){
+            document.getElementById('para-5').style.color="green"
+            }
+            else{
+            document.getElementById('para-5').style.color="red"
+            }
+
+             if( /^(?=.*[@$!%*?&]).+$/.test(value)){
+            document.getElementById('para-4').style.color="green"
+            }
+           else{
+            document.getElementById('para-4').style.color="red"
+            }
+           if(value.length>=8)
+           {
+            document.getElementById('para-3').style.color="green"
+           }
+          else
+          {
+            document.getElementById('para-3').style.color="red"
+          }
+            
+          })
+
+    
+            
+
+    }
+
+    </script>
+    
+</body>
+</html>

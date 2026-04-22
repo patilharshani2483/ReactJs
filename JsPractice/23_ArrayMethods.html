@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array_Methods</title>
+</head>
+<body>
+
+    <!-- array khud ek object type he -->
+     <!-- array method -->
+      <!--array length:last index+1  -->
+      <!-- array length always lessthan = -->
+
+     <!-- string in  js:immutable ,array is mutable ,particular index pe jake string value ko change nhi kr sakte he -->
+      push():add to End
+      pop():delete from end& return
+      toString():convert  array to string
+      concat():joins multiple arrays&returns result
+      unshift():add to start(work as push)
+      shift:delete from start&return(work as pop)
+      slice():returns a piece of the array
+      slice(startindex,endindex)
+
+      splice():change original array(add,remove,replace)
+      splice(startindex,delcount,newE1);
+
+        <script>
+            let fooditems=["potato","apple","lichi","kiwi"];
+            // push
+            fooditems.push("heeloo");
+            console.log(fooditems);
+            //pop
+            fooditems.pop();
+            console.log(fooditems);
+            // show the deleted items
+
+            let deleteitems=fooditems.pop();
+            console.log("deleted",deleteitems);
+
+            // ToString method is cannot change the original array but return the new String
+            console.log("----------------String method--------------------");
+            
+            console.log(fooditems.toString());
+
+            //concat
+            let marvelHeroes=["thor","spiderman","ironman"];
+            let dcHeroes=["superman","batman"];
+            let indiaheroes=["varun davan","hardik","rohit"];
+
+             let heroes=marvelHeroes.concat(dcHeroes,indiaheroes);
+             console.log(heroes);
+
+
+             //unshift
+             marvelHeroes.unshift("hello");
+             console.log(marvelHeroes);
+
+
+             //shift
+             marvelHeroes.shift();
+             console.log(marvelHeroes);
+
+             //slice:parts,use in array ki copy banane ke liye
+            console.log("-------------Slice Methods------------------");
+            
+             let name=["harshani","dhavni","bansi","hetal","mitanshi"];
+             console.log(name);
+             console.log(name.slice(1,3));
+
+             //Splice
+
+             let arr=[1,2,3,4,5,6,7];
+             arr.splice(2,2,101,102);
+             console.log(arr);
+
+             //Add the Element
+             arr.splice(2,0,101);
+             console.log(arr);
+             
+
+             //Delete Element
+             arr.splice(3,1);
+
+             //Replace 
+             arr.splice(3,1,101);
+             
+             
+             
+             
+             
+             
+             
+
+            
+            
+            
+            
+            
+        </script>
+    
+</body>
+</html> 

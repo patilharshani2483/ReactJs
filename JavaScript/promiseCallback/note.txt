@@ -1,0 +1,1 @@
+js is single thread lanaguage

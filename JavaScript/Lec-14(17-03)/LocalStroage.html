@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- Local Storage (JavaScript me localStorage) ek browser feature hai jo data ko user ke browser me permanently store karne ke liye use hota hai.
+
+     Simple language me 👇
+👉 LocalStorage = browser ka chhota database -->
+
+
+    <!-- show the  local strorage : source ke baju me >> ko click application and localStorage -->
+
+
+
+    <script>
+     //    Methods
+        localStorage.setItem('userName','Harshnani');
+        localStorage.setItem('surname','Patil');
+
+        let uName=localStorage.getItem('userName');
+        console.log(uName);
+
+
+        //index find
+        let index=localStorage.key(1);
+        console.log("index of:",index);
+
+        //Find the length
+        console.log(localStorage.length);
+
+        //remove item
+        localStorage.removeItem('userName');
+
+        //clear
+        localStorage.clear();
+        
+        
+
+
+        
+
+    </script>
+    
+</body>
+</html>

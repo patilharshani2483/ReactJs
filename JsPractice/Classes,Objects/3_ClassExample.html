@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    class ek single templete hoti he usake based pr hum diffrent diifre object create kr sakte he 
+    
+
+    <script>
+        class ToyotaCar{
+            start(){
+                console.log("start");
+                
+            }
+
+            stop(){
+                console.log("stop");
+                
+            }
+
+            setBrand(brand){
+                this.brandName=brand;
+            }
+        }
+        console.log(ToyotaCar);
+
+
+        //Class To Object Convert
+        let myObj=new ToyotaCar();
+        console.log(myObj);
+
+        let fortuner=new ToyotaCar();
+        fortuner.setBrand("fortuner");
+        console.log(fortuner);
+
+        let KiaSonet=new ToyotaCar();
+        console.log(KiaSonet);
+
+
+        let lexus=new ToyotaCar();
+        console.log(lexus);
+        
+        
+        
+        
+        
+    </script>
+</body>
+</html>

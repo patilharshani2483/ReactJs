@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini E-Commerce Store</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f6f9;
+}
+
+/* header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#222;
+color:white;
+}
+
+.cart{
+font-size:18px;
+}
+
+/* search */
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+padding:10px;
+width:300px;
+border-radius:25px;
+border:1px solid gray;
+}
+
+/* buttons */
+
+.buttons{
+text-align:center;
+margin-bottom:20px;
+}
+
+.buttons button{
+padding:8px 18px;
+margin:5px;
+border:none;
+border-radius:20px;
+background:#333;
+color:white;
+cursor:pointer;
+}
+
+.buttons button:hover{
+background:#ff4d4d;
+}
+
+/* grid */
+
+.container{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+/* card */
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+overflow:hidden;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+cursor:pointer;
+}
+
+.info{
+padding:15px;
+text-align:center;
+}
+
+.price{
+color:#e91e63;
+font-weight:bold;
+}
+
+.rating{
+color:gold;
+}
+
+.card button{
+padding:8px 14px;
+border:none;
+margin:5px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cartBtn{
+background:#4CAF50;
+color:white;
+}
+
+.wishBtn{
+background:#ff4081;
+color:white;
+}
+
+/* modal */
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+text-align:center;
+}
+
+.modal img{
+max-width:70%;
+margin-top:5%;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:40px;
+font-size:35px;
+color:white;
+cursor:pointer;
+}
+
+/* dark mode */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .card{
+background:#1e1e1e;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Mini Store</h2>
+
+<div>
+<button onclick="toggleDark()">🌙</button>
+<span class="cart">🛒 Cart: <span id="cartCount">0</span></span>
+</div>
+
+</header>
+
+<div class="search">
+<input type="text" placeholder="Search product..." onkeyup="searchProduct(this.value)">
+</div>
+
+<div class="buttons">
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('Electronics')">Electronics</button>
+<button onclick="filterProducts('Clothing')">Clothing</button>
+<button onclick="filterProducts('Home')">Home</button>
+<button onclick="filterProducts('Books')">Books</button>
+<button onclick="filterProducts('Beauty')">Beauty</button>
+</div>
+
+<div class="container" id="products"></div>
+
+<!-- image popup -->
+
+<div class="modal" id="modal">
+<span class="close" onclick="closeModal()">×</span>
+<img id="modalImg">
+</div>
+
+<script>
+
+let cart=0;
+
+let products=[
+
+{category:"Electronics",name:"Smart Watch",price:2499,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b"},
+
+{category:"Electronics",name:"Portable Speaker",price:1299,rating:"⭐⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1585386959984-a415522316e2"},
+
+{category:"Clothing",name:"Denim Jacket",price:1599,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1520975922284-8b456906c813"},
+
+{category:"Clothing",name:"Women's Saree",price:1999,rating:"⭐⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf"},
+
+{category:"Home",name:"Cushion Set",price:699,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7"},
+
+{category:"Home",name:"Coffee Mug",price:199,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1511920170033-f8396924c348"},
+
+{category:"Books",name:"Data Structures Book",price:799,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1512820790803-83ca734da794"},
+
+{category:"Books",name:"JavaScript Mastery",price:899,rating:"⭐⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1517433456452-f9633a875f6f"},
+
+{category:"Beauty",name:"Lipstick",price:349,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"},
+
+{category:"Beauty",name:"Shampoo",price:499,rating:"⭐⭐⭐⭐",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348"}
+
+];
+
+
+function display(data){
+
+let str="";
+
+data.forEach((p)=>{
+
+str+=`
+
+<div class="card">
+
+<img src="${p.image}" onclick="showImage('${p.image}')">
+
+<div class="info">
+
+<h3>${p.name}</h3>
+
+<p class="price">₹${p.price}</p>
+
+<p class="rating">${p.rating}</p>
+
+<button class="cartBtn" onclick="addCart()">Add to Cart</button>
+
+<button class="wishBtn">❤️</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("products").innerHTML=str;
+
+}
+
+display(products);
+
+
+/* cart */
+
+function addCart(){
+cart++;
+document.getElementById("cartCount").innerText=cart;
+}
+
+
+/* filter */
+
+function filterProducts(cat){
+
+if(cat==="all"){
+display(products);
+return;
+}
+
+let filtered=products.filter(p=>p.category===cat);
+display(filtered);
+
+}
+
+
+/* search */
+
+function searchProduct(value){
+
+let filtered=products.filter(p=>
+p.name.toLowerCase().includes(value.toLowerCase())
+);
+
+display(filtered);
+
+}
+
+
+/* image popup */
+
+function showImage(src){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalImg").src=src;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+
+/* dark mode */
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>

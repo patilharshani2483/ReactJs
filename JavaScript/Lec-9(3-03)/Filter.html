@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" name="" id="txt1">
+    <ul id="flist">
+
+    </ul>
+
+
+    <script>
+        let fruitlist=['Apple','Banana','Cherry','Papaya','Chikoo','Blueberry','Blackberry','Avocado','Bilberry','Custard Apple','Pomegranate','Pear'];
+
+        function printList(array){
+            let str="";
+            for(let i=0;i<array.length;i++)
+        {
+            str+=`
+            <li>${array[i]}</li>
+            `
+        }
+        console.log(fruitlist);
+        document.getElementById('flist').innerHTML=str
+        
+        }
+        printList(fruitlist);
+
+
+
+        //validation matching the string
+
+        document.getElementById('txt1').addEventListener('keyup',function(e){
+            let substr=e.target.value.toLowerCase();
+            let newArray=[];
+            for(let i=0;i<fruitlist.length;i++)
+        {
+        if(fruitlist[i].toLowerCase().indexOf(substr) >= 0){
+                console.log(fruitlist[i]);
+
+                newArray.push(fruitlist[i])
+                
+            }
+        }
+
+        console.log(newArray);
+        printList(newArray)
+        
+        })
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid System</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .row{
+            padding: 50px;
+            border: 10px solid black;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            grid-template-rows: 100px 400px 100px;
+
+        }
+
+        .col{
+            padding: 20px;
+            border: 5px solid blue;
+        }
+
+        
+
+    </style>
+</head>
+<body>
+    <!-- .col#col${$}*10 -->
+
+    <div class="row">    
+    <div class="col" id="col1">Box-1</div>
+    <div class="col" id="col2">Box-2</div>
+    <div class="col" id="col3">Box-3</div>
+    <div class="col" id="col4">Box-4</div>
+    <div class="col" id="col5">Box-5</div>
+    <div class="col" id="col6">Box-6</div>
+    <div class="col" id="col7">Box-7</div>
+    <div class="col" id="col8">Box-8</div>
+    <div class="col" id="col9">Box-9</div>
+    <div class="col" id="col10">Box-10</div>
+
+</div>
+    
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=  , initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <script>
+        let salaryArray = [12000, 20000, 40000, 35000, 13000];
+        console.log(salaryArray);
+
+
+        //map :add the data
+        let newArray = salaryArray.map((index, i) => {
+            index = index + 300;
+            return index;
+        });
+
+        console.log(newArray);
+
+        //reduce
+        let numArray=[12,34,1,2,45,3,4,45,5,55,1];
+        console.log(numArray);
+
+        let sum=numArray.reduce((sum,index)=>{
+             return sum+index;
+
+        },0)
+
+        console.log("sum=",sum);
+
+        //Sort
+        function compareNumeric(a,b){
+            if(a>b)    return 1;
+            if(a == b)  return 0;
+            if( a < b)   return-1;
+        }
+
+        console.log(numArray.sort(compareNumeric));
+
+        //split,join
+        let hobbyStr="sport-music-dance";
+
+        let hobbyArr=hobbyStr.split("-");
+        console.log(hobbyArr);
+
+        hobbyStr=hobbyArr.join("-");
+        console.log(hobbyStr);
+        
+        
+        
+        
+        
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JsonMethod</title>
+</head>
+<body>
+
+    <script>
+        let object={
+            name:'Harshani',
+            email:'patilharshani@gamil.com',
+            pwd:'123',
+            address:'102 Surat'
+
+        };
+
+        console.log(object);
+        console.log("[-------object to string conversion-------]");
+        
+
+        let jsonStr=JSON.stringify(object);
+        console.log(jsonStr);
+
+        console.log(jsonStr.name);
+
+        let jsonObj=JSON.parse(jsonStr);
+        console.log(jsonObj);
+        console.log(jsonObj.name);
+        
+        
+        
+        
+        
+    </script>
+    
+</body>
+</html>

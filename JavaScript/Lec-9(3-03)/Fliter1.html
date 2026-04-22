@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        body{
+            background-color: lavenderblush;
+            border: 2px solid black;
+            padding: 100px;
+
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Filter the Data</h1>
+    <input type="text" name="" id="txt1">
+    <!-- //yahaa sub ki list show hogi -->
+    <ul id="nlist"></ul> 
+
+
+    <script>
+        // 1 arraya jisme subject ko store kiya he 
+        let namelist=['mihir','mina','sona','shubham','miku','harshani','pihu','prathu','mamta','dipak','divya'];
+
+        // printlist function
+        //jo bhi arary milega usko <li> bana kr <ul> me print karega
+
+        function printList(array){
+            //one empty string
+            let str="";
+            //loop array ke har subj me cahlega
+            for(let i=0;i<array.length;i++)
+           {
+            //list item banayega ,har sub ko<li>tag me convert kr raahahe 
+            str+=`
+            <li>${array[i]}</li>
+            `
+           }
+           console.log(str);
+           
+        //pura string ul ke andar dal dega
+        document.getElementById('nlist').innerHTML=str
+        }
+        //Page load hote hi saare fruits show ho jaate hain.
+        printList(namelist);
+
+
+        // event
+        // Jab bhi user keyboard se kuch type karega keyup event chalega
+        document.getElementById('txt1').addEventListener('keyup',function(e){
+            // User jo type karega wo substr me store hoga.
+            let substr=e.target.value;
+        // Filtered fruits store karne ke liye empty array.
+            let newArray=[];
+        // Har fruit check karega.
+            for(let i=0;i<namelist.length;i++)
+        {
+            
+            if(namelist[i].indexOf(substr)>=0)
+        {
+            console.log(namelist[i]);
+            newArray.push(namelist[i]);
+            
+        }
+    }
+
+    console.log(newArray);
+    printList(newArray);
+    
+
+
+        })
+
+    </script>
+</body>
+</html>

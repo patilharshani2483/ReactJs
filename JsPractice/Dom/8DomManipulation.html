@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: brown;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Therory -->
+    <!-- <h1>Dom Manipulation</h1>
+
+    <h4>Attributes</h4>
+    <ul>
+        <li>getAttribute(attr) //to get the attribute value</li>
+        <li>setAttribute(attr,value) //to set the attribute val th</li>
+    </ul>
+
+    <h3>Style</h3>
+    <p>node.style</p> -->
+
+
+    <!-- Practical -->
+     <!-- tags ko additional inforamtion is called:attribute -->
+
+    <div id="box22" name="Harshani patil">This is Div</div>
+    <p class="para">This is paragrapgh</p>
+    <img src="link" alt="">
+    
+    <script>
+        let div=document.querySelector("div");
+        console.log(div);
+       let value= div.getAttribute("id");
+       console.log(value);
+
+       let result=document.querySelector("[name]");
+       console.log(result);
+
+       let div1=document.querySelector("div");
+       console.log(div1.setAttribute("class","newClass"));
+       console.log(div1);
+
+
+       let div2=document.querySelector("div");
+       div.style.backgroundColor="pink";
+       div.style.fontSize="26px";
+       div.innerText="Harshani Patil";
+    //    div.style.visibility="hidden";
+       
+       
+       
+       
+
+    </script>
+    
+</body>
+</html>

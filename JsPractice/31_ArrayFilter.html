@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter</title>
+</head>
+<body>
+
+    Filter:Creates a new Array of elements that give true for a condition/filter
+    Ex:allEven elements
+
+    <script>
+        let num=[2,3,4,5,6,7,8,10];
+        console.log(num);
+
+        let even= num.filter((val)=>{
+            return val%2 === 0
+        })
+
+        console.log(even);
+
+        console.log("---------odd-----------");
+        
+
+        let odd=num.filter((val)=>{
+            return val%2 !== 0
+        })
+        
+        console.log(odd);
+
+        console.log("value grater than 3");
+        let grater=num.filter((val)=>{
+            return val>3;
+        })
+
+        console.log(grater);
+        
+        
+        
+        
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Post List</h1>
+    <div class="container"></div>
+
+    <script>
+
+        // fetch() → API call karta hai
+        // res.json() → data convert karta hai JSON me
+        // resolve(result) → Promise successful
+        // product.then() → yaha actual data milta hai
+
+        const product = new Promise((reslove, reject) => {
+            fetch('https://jsonplaceholder.typicode.com/posts')
+                .then((res) => res.json())
+                .then((result) => reslove(result))
+                .catch((error) => reject(error))
+
+        })
+
+        product.then((data) => {
+            console.log('success', data);
+
+        })
+
+            .catch((error) => {
+                console.log('error', error);
+
+            })
+
+            .finally(() => {
+                console.log('finally');
+
+            })
+
+
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         button{
+            color: white;
+            background-color:yellowgreen;
+            border: 2pxs solid black;
+            border-radius: 5px;
+            padding: 5px;
+           
+        }
+    </style>
+</head>
+<body>
+
+    <button id="mode">Change Mode</button>
+    <h1>Welcome To My Website</h1>
+
+
+    <script>
+
+        let mode=document.querySelector("#mode");
+
+        let currMode="light";
+
+        mode.addEventListener("click",()=>{
+
+        if(currMode==="light"){
+            currMode="dark";
+            document.querySelector("body").style.backgroundColor="black";
+        }
+
+        else{
+            currMode="light";
+                        document.querySelector("body").style.backgroundColor="pink";
+
+
+        }
+
+
+        console.log(currMode);
+    });
+        
+    </script>
+
+
+    
+</body>
+</html>

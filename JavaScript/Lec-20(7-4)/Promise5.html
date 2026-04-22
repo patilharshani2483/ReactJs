@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #all{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap:15px;
+            padding: 20px;
+
+        }
+        .card{
+            background-color: peru;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 3px 8px rgba(0, 0,0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="text-align: center;">Albums List</h2>
+    <div id="all"></div>
+
+    <script>
+
+            fetch('https://jsonplaceholder.typicode.com/albums')
+            .then((res)=>res.json())
+            .then(data=>{
+                const all=document.getElementById('all');
+
+                data.forEach(albums=>{
+
+                    const div=document.createElement("div");
+                    div.classList.add("card");
+
+
+                    div.innerHTML=`
+                    <h2>${albums.userId}</h2>
+                    <p>${albums.title}</p>
+                    `;
+
+                    all.appendChild(div);
+
+                });
+            })
+           
+
+        .catch((error)=>{
+            console.log('error');
+            
+        });
+
+        
+    </script>
+    
+</body>
+</html>

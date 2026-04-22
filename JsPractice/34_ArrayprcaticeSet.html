@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        // Take a number n as input from user.Craete an array of numbers from 1 to n.
+
+            let n= prompt("Enter a Any Number");
+            let arr=[];
+
+            for(let i=1; i<=n;i++)
+        {
+            arr[i-1]=i;
+
+        }
+        console.log(arr);
+
+        // document.getElementById('result').innerText=arr;
+
+
+     // Use the reduce method to calculate sum of all numbers in the array
+
+
+       let sum=  arr.reduce((previos,currentvalue)=>{
+            return previos+currentvalue;
+        })
+
+        console.log(sum);
+
+         // Use the reduce method to calculate product of all numbers in the array
+
+         let factorial=arr.reduce((previos,currentvalue)=>{
+            return previos*currentvalue;
+         })
+         console.log(factorial);
+         
+
+        
+
+
+    </script>
+    
+</body>
+</html>

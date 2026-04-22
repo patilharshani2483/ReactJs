@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        for (let i = 0; i < 5; i++) {
+            let str = "";
+            for (let j = 0; j < 5; j++) {
+                str = str + j;
+            }
+            console.log(i, str);
+
+        }
+
+        console.log("---------Another---------");
+
+        function getData(dataId) { //data ko bhejne me 2s lagata he isliye hum settimeout function ka use krte he 
+
+            setTimeout(() => {
+                console.log("data", dataId);
+
+            }, 2000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

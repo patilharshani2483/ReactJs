@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Reduce:Performs some operations&reduces the array to single value.it returns that single value
+    input :4 ave:1 used in reduce
+
+    Sysntax:
+     array.reduce((accumulator, currentValue) => {
+    // operation
+    }, initialValue);
+
+    accumulator → previous result store karta hai
+
+    currentValue → current array element
+
+    initialValue → starting value (optional but recommended)
+
+    <script>
+        //calcualte the sum
+        //callback function used 
+
+        let arr=[1,2,3,4,5,6];
+        const output=  arr.reduce((previous,currentvalue)=>{
+            return previous+currentvalue;
+
+        })
+
+        console.log("Sum Of Number:"+output);
+
+        //Maximum  Number Find
+        console.log("---------MaxiMum Number----------");
+        
+        let numbers=[23,45,67,78,90,76,1200];
+        console.log(numbers);
+
+        let max=numbers.reduce((previous,currentvalue)=>{
+            return previous>currentvalue?previous:currentvalue;
+        });
+
+        console.log(max);
+
+
+
+        //Minimum Number Find
+        let count=[23,45,67,89,80,1,2,3,4];
+        console.log(count);
+
+        let min=count.reduce((previous,currentValue)=>{
+            
+
+            return previous<currentValue ?previous:currentValue;
+        })
+        console.log(min);
+         
+    </script>
+</body>
+</html>

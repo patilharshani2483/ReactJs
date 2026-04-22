@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD LocalStorage</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- FORM -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+
+    <div class="col-md-5">
+      <div class="card shadow p-4">
+
+        <h3 class="text-center mb-4">Registration Form</h3>
+
+        <form id="reg">
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" id="username" class="form-control" placeholder="Enter your name" required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="pwd" class="form-control" placeholder="Enter password" required>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary w-100">
+            Submit
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="container mt-5">
+    <h1>Users Info</h1>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>UserName</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="result"></tbody>
+    </table>
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+let userData = [];
+
+// FORM SUBMIT
+document.getElementById("reg").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById('username').value;
+    let email = document.getElementById('email').value;
+
+    let User = {
+        name: name,
+        email: email
+    };
+
+    let users = localStorage.getItem("users");
+
+    if (users) {
+        userData = JSON.parse(users);
+    }
+
+    userData.push(User);
+
+    localStorage.setItem("users", JSON.stringify(userData));
+
+    displayUsers();
+
+    document.getElementById("reg").reset(); // clear form
+});
+
+
+// DISPLAY DATA
+function displayUsers() {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let result = document.getElementById("result");
+    result.innerHTML = "";
+
+    users.forEach((u, index) => {
+      if(u){
+        result.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+        </tr>`;
+      }
+    });
+}
+
+// PAGE LOAD
+displayUsers();
+//  localStorage.clear();
+
+</script>
+
+</body>
+</html>

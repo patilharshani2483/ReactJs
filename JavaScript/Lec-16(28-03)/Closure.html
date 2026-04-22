@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>closure</title>
+</head>
+<body>
+
+    //a closure is created when a function rembers its outer variables even after the outer function  has finished executing
+    //a function inside another function can still access the outer functions varibles
+    //“Inner function ko outer function ke variables yaad rehte hain, even after outer function finish ho jaye.”
+
+    //outer() call hua
+count = 0 bana
+inner function return hua
+outer khatam ho gaya ❌
+
+👉 BUT…
+
+💡 inner function ko count yaad raha (yeh hi closure hai)
+Normally variables delete ho jate hain jab function finish hota hai
+👉 Lekin closure me inner function unhe save karke rakhta hai
+
+Use Cases (important)
+Data hiding (private variables)
+Counters
+Event handlers
+React hooks (useState concept)
+
+    <script>
+        function outer()
+        {
+            let count=0;
+        
+
+        function inner()
+        {
+            count++;
+            console.log(count);
+            
+        }
+
+        return inner;
+    }
+
+    const func=outer();
+    func();
+    func();
+    func();
+    func();
+    </script>
+    
+</body>
+</html>

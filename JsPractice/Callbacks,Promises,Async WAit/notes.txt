@@ -1,0 +1,103 @@
+
+What is chapter is about??
+async await >> promise chains >> callback hell
+
+callbacks,callback hell,promises,promises Chaining ,Async Wait 
+
+
+Sync in js:
+Synchronous : line by line excaution thai  ,
+1 task complete nhi hota tb tk dusara wait karega complete hoga tb hi dusara excaute hoga 
+
+Synchronous means the code runs in a particular sequence of instrctions given in the program Each instrctions waits for the previous instruction to complete its excaution
+
+
+Asynchronous : Due to Synchronous programming,sometimes imp instructions get blocked due to some previous instructions,which causes a delay in the ul.
+
+jab code 1 exacaute ho raha he toand agar error aa rhi he to vo solve krne tk wait nhi karega next exacute karega
+
+Asynchronous code excaution allows to excaute next instructions immediately and doesn't block of the flow
+
+
+SetTimeOut:Function Ko Excaute krta he 
+2000:milisecond
+
+callbacks: is function passsed as an argument to another function
+aesa function jo dusare function ke andar as argument pass hota he
+
+calc(10,8,max)::Function is called the without parentess
+
+
+CallBack Hell : Nested  callbacks stacked below one anotherforming a pyramid structure(Pyramid of Doom)
+
+This Style of programming becomes difficult to understand & manage
+//Nesting :ek chiz ke andar dusari chiz ko likhna 
+
+data1
+data2
+data3 ae tino ek sath run nhi hone cahhiye but data1 ke bad 2 sec ka dealy phir uske bad data2 ,data 3
+aesa nhi ki data1 time start krke data2 excaute kre start kke neext ko
+
+Call back Hell ko solve krne ke liye use krte he promises
+
+promises:promises is for "eventual" completion of task.it is an object in js 
+it is a solution to callback hell
+Syntax:
+let promise=new promise((resolve,reject)=>{
+    ---Function with 2 handlers
+})
+
+resolve & reject are callbacks provieded by js
+
+Ex: order :cancel ,reach out  ya phir successfully reach ho jayega 
+
+promise 3 State: pending,fulfilled[resolved],rejected
+Asynchronous handle krva 
+api na data fetch krva 
+file loading 
+
+
+api ka data vo directly data return nhi krti but vo promise return krti he (new Promise)
+
+getdata =ek promise ko return karega
+
+
+promises :A javascript Promise object can be:
+pending:the result is undefined
+resolved:the result is a value(fulfilled)  resolve(result)
+rejected:the result is an error object reject(error)
+
+promises has state(pending,fulfilled)&some result(result for resolved & error for reject)
+
+
+promises ko use krne ke liye 2 functions
+.then() & .catch()
+
+promise.then((res)=>{......})
+promise.catch((err))=>{.........})
+
+agar order fulfilled  ho gaya to :then
+agar order rejected ho gaya to:catch
+
+
+Promise Chain:
+
+async -wait:async function always return a promise
+async function myFunc(){.........}
+await pauses the excaution of its surrounding async function until the promise is settled
+
+aSynchronous programming ko simple banane ke liye 
+always return a promise
+
+
+await func()<- promise : wait wait karega promise ka aspas ki sari excaution ka wait karega jb tk hamara promise set nhi hota 
+
+await ko async function ke andar hi use kr sakte he 
+
+callback hell: code ko function ke andar dalnee ki jarurat nhi he 
+
+Async-await:function ke andar dalna pdta he code ko
+
+Async await se bachne ke liye 
+IIFE:immediately invoked Function Expression
+IIFE is a function that is called immediately as soon as it is defined

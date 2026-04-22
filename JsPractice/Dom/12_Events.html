@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+
+    <style>
+        .box{
+            height: 100px;
+            width:100px;
+            background-color: pink;
+            color: white;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+
+        <!-- The Change in the state of an object known as an Event
+        Events are fired to notify code of "intresting changes" that may affect code execution
+
+        MouseEvents(click,double click)
+        Keyboard events(keypress,keyup,keydown)
+        Form Events(submit)
+        Print event & many more  -->
+
+        <!--Events genrally used the kisi task ko trigger kravane ke liye  -->
+
+
+        <button onclick="console.log('button was clicked');">Click Me</button>
+
+        <button onclick="console.log('button was clicked 2 times');
+        ">Submit</button>
+
+        <!-- Event gerante hote hi koi kam karna he and use handle krna he is called event handling -->
+
+        <!-- Double Click:Ondblclick -->
+         <button ondblclick="console.log('button was clicked for double click');
+         ">OnDblClick</button>
+
+       
+
+<div onmouseover="console.log('you are inside div');
+" class="box">
+    This is Div
+</div>
+
+
+
+    <script>
+
+    </script>
+    
+</body>
+</html>

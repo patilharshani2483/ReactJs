@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .contanier{
+            padding: 100px;
+            border: 10px solid black;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contanier" id="main">
+
+        <button onclick="createPara()">Create ParaGraph</button>
+    </div>
+
+    <div class="contanier" id="main1">
+        <p id="sec">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Id nihil possimus odit impedit voluptatem optio soluta enim ex facilis culpa, tenetur labore suscipit libero quis quas sit qui omnis officia.</p>
+        <button onclick="removePara()">Remove ParaGraph</button>
+    </div>
+
+    <script>
+        function createPara(){
+            let p1=document.createElement('p');
+            p1.innerText="Welcome To Tops tech";
+            console.log(p1);
+            document.getElementById('main').appendChild(p1);
+            
+        }
+
+         function removePara(){
+            let p1= document.getElementById('sec');
+             document.getElementById('main1').removeChild(p1);
+        }
+    </script>
+    
+</body>
+</html>

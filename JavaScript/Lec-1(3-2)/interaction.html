@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaction</title>
+
+    <style>
+        body{
+            background-color:pink;
+        }
+    </style>
+    <script>
+
+        function alertexample(){
+            alert('hello');
+        }
+
+
+        function promptexample()
+        {
+            let username=prompt("Enter User Name",'harshani');
+            //default value set and you can change the default value
+            // let username=prompt("Enter User Name",'harshani');
+
+            alert(username)
+        }
+
+
+        function confirmexample()
+        {
+            let ans=confirm("You Want to sure delete the msg");  
+            alert(ans);
+        }
+    </script>
+</head>
+<body>
+
+
+    <h1>Interaction Example</h1>
+    <hr>
+
+    <button onclick="alertexample()">AlertExample</button>
+    <br><br>
+    <button onclick="promptexample()">PromptExample</button>
+    <br><br>
+    <button onclick="confirmexample()">ConfirmExample</button>
+
+
+    
+</body>
+</html>

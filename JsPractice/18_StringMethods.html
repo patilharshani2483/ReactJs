@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        let str="Harshani Patil";
+        let newStr=str.toUpperCase();
+        console.log(str);
+        console.log(newStr);
+        let newStr1=str.toLowerCase();
+        console.log(newStr1);
+
+        //Str.trim()
+        let str1="            Harshani Patil  Js";
+        console.log(str1.trim());
+
+        //Str.slice() :4 is exclusive like vo include nhi hoga 
+        let str2="098765626751";
+        console.log(str2.slice(2,4));
+        console.log(str2.slice(2));
+
+        //Str.concat:joins str2 with str1
+        let strr="Hrshani";
+        let strr2="Patil";
+        let res=strr.concat(strr2);
+        let res1=strr+strr2
+        let res3="hello"+123;
+        console.log(res);
+
+        //Str.replace(searchVal,newVal) ,replaceall se all replace ho jayenge
+
+        let strr3="hello";
+        console.log(strr3.replace("h","y"));
+
+        //Str.charAt(index)
+        let strr4="I loveJs";
+        console.log(strr4.charAt(0));
+
+        //agar hume string ko change krna he to direct nhi kr sakte kyu ki original string immutable hoti he
+        let strrr="IloveJS";
+        strrr[0]="S";
+        console.log(strrr);
+
+        //agar change krna he to  
+        let str5="IloveJS";
+        str5=str5.replace("I","S");
+        console.log(str5);
+        
+        
+        
+
+        
+        
+
+        
+
+        
+        
+        
+        
+
+    </script>
+    
+</body>
+</html>

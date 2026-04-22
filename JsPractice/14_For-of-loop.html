@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //For-Of-Loop:used to loop for the strings and arrays ,string not a object like harshani : 1 1 character ko loop lagana he to
+        // for(let val of strVar)
+console.log("------------For-of-Loop-(in)-------------");
+
+let str="Harshani Patil";
+let size=0;
+for(let i1 of str)
+{
+    console.log(i1);
+    size++;
+    
+}
+console.log("String Size=",size);
+
+
+console.log("------------For In Loop--------------------");
+
+let student={
+    name:"Harshani Patil",
+    age:22,
+    cgpa:7.5,
+    isPass:true,
+
+};
+
+for(let key in student)
+{
+    console.log(key,"value=",student[key]);
+    
+}
+
+
+
+    </script>
+</body>
+</html>

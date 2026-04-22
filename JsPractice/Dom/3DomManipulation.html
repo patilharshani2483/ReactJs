@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Manipulation</title>
+
+    <style>
+        body{
+            background-color: pink;
+            font-size: 1.5em;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <h1>Registration_Form</h1>
+    <p id="one">MySelf Harshani Patil From Surat And I am Entry level Java Devloper</p>
+    <p class="para1">My Father Name is Dipak S Patil,My Mother Name is Kalapana S Patil,My Elder Brother Name is Krunal D. Patil</p>
+    <p class="para1">My Father Name is Dipak S Patil,My Mother Name is Kalapana S Patil,My Elder Brother Name is Krunal D. Patil</p>
+    <p class="para1">My Father Name is Dipak S Patil,My Mother Name is Kalapana S Patil,My Elder Brother Name is Krunal D. Patil</p>
+
+    <h4>Hello</h4>
+    <button>Submit</button>
+
+    <!-- Dom LOgic -->
+    <script>
+        //Selecting with id
+       let para= document.getElementById("one");
+       console.log(para);
+       //Selecting with Class:Html Collection of Array
+       let pa=document.getElementsByClassName("para1");
+       console.log(pa);
+
+       //Selecting with tag
+        let hh=document.getElementsByTagName("h4");
+        console.log(hh);
+
+
+        // Better Way
+        // Query Selector:pass id  and class and pass the tag name also(return the nodelist)
+        let elemnets=document.querySelector("p");
+        console.log(elemnets);
+
+        let elemnets1=document.querySelectorAll("p");
+        console.dir(elemnets1);
+
+        // queryseleter ke andar class name .class ke sath 
+        console.log("---------Class------------");
+        
+        let allele=document.querySelectorAll(".para1");
+        console.log(allele);
+
+        // queryseleter ke andar id name #id ke sath
+    
+       
+    </script>
+
+    <!-- Properties: value ko get ,change,update and set kr sakte he-->
+     tagName:returns tag for elemnet nodelist
+     Ex:elemnets.tagName
+          'P'
+     innerText:returns the text content of the elemnet and all its chaildren
+     innerHTML:returns the plain text or HTML contents in the elemnet
+     textContent:returns textual content even for hidden elemnets
+    
+</body>
+</html>

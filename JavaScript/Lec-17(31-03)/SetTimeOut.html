@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    Ek baar delay ke baad function run karta hai
+    Syntax:setTimeout(function, delay);
+
+    Matlab:
+
+    4000 ms = 4 seconds
+    4second baad sirf 1 baar chalega
+
+    <script>
+        console.log("first");
+
+        setTimeout(() => {
+
+            console.log("second");
+        }, 4000)
+
+
+
+        console.log("third");
+
+
+        //stop 
+        let timer = setTimeout(() => {
+            console.log("Hello");
+        }, 2000);
+
+        clearTimeout(timer);
+
+
+    </script>
+
+</body>
+
+</html>

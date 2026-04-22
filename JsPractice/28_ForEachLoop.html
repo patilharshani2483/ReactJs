@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForEachLoop</title>
+</head>
+<body>
+    
+
+    <!-- ForEach loop generally used for the array -->
+     is the one type of method(function)
+
+
+     Syntax:arr(arrname).ForEach(callBackFunction)
+
+
+     <!-- CallbackFunction:Here,it is function to excaute for each element in the array
+     A Callback is a function passed as an  argument to another function -->
+
+     <!-- function normal varible ke taraf pass kr sakte he  -->
+    function abc(){
+        console.log("hello");
+    }
+    function myFunc(abc){
+        return abc;
+    }
+
+
+    <script>
+        let arr=[1,2,3,4,5];
+        arr.forEach(function printVal(val){
+            console.log(arr);
+            
+        })
+
+
+
+        let phoneNames=["Iphone","Apple","Vivo","Oppo","IQ","Samsung"];
+        console.log("-----------Using Arrow Function-----------");
+        phoneNames.forEach(function printphone(val){
+            console.log(phoneNames);
+            
+        })
+
+        let books = ['java','python','mysql','node js','mongo db'];
+
+         books.forEach((val) => {
+        console.log(val.toUpperCase());
+         });
+
+         let home=['fan','table','light','ac','window','door'];
+
+         home.forEach((val1)=>{
+            console.log(val1.toLowerCase());
+            
+         })
+        
+
+
+        //  callback function :1.value:har ek index pe value stored he vo,2.index:position,3.array itself
+
+        let shop=['pc','laptop','cpu','mouse'];
+        shop.forEach((val,index,arr)=>{
+            console.log(val.toUpperCase(),index,arr);
+            
+        })
+
+
+        //higher Order Function:foreach,callback function
+
+        
+        
+    </script>
+
+     
+
+
+</body>
+</html>

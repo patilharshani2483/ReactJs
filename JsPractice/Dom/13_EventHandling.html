@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- Event Handling :Events ko handle krne ke liye
+    node.event=()=>{
+        //handle here
+    } -->
+
+
+    <!-- inline handle the event and js handle the event and first priority of js event ,agar ek bar mene onclick event ko handle kiya to dubara nhi kr sakte -->
+
+    <button id="btn1">Click Me</button>
+    
+
+    <script>
+        let btn1=document.querySelector("#btn1");
+        btn1.onclick=()=>{
+            console.log("btn 1,2 was Clicked");
+            let a=27;
+            a++;
+            console.log(a);
+            
+            
+        }
+    </script>
+    
+</body>
+</html>

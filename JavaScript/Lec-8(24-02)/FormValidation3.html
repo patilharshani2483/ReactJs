@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}  
+
+body{
+    background-color: lavender;
+    text-align: center;
+    padding: 50px;
+    border: 2px solid black;
+    height: 600px;
+
+}
+
+.main button{
+    border-radius: 5px;
+    color: rgb(40, 40, 104);
+    font-size: 1.5em;
+    font-weight: bolder;
+    padding: 10px;
+}
+
+.main button:hover{
+    background-color: palevioletred
+}
+
+.main label{
+    font-size: 1.5em;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    display: block;
+
+}
+
+.main input{
+    padding: 10px;
+}
+
+ </style>
+</head>
+<body>
+
+    <div class="main">
+    
+
+    <h1>Student Registration Form</h1>
+    <br>
+    <hr>
+    <br>
+    <br><br>
+    <label for="">Enter UserName</label>
+    <input type="text" name="" id="uname" placeholder="Enter Username">
+    <p id="uerror" style="color: red; display: none;"></p>
+    <br><br>
+
+    <label for="">Enter Email</label>
+    <input type="text" name="" id="email" placeholder="Enter Email">
+    <p id="errorEmail" style="color: red; display: none;"></p>
+    <br><br>
+    <label for="">Enter Password</label>
+    <input type="text" name="" id="password" placeholder="Enter Password">
+    <p id="errorpass" style="color: red; display: none;"></p>
+    <div class="pbox" id="pbox" style="display: none;">
+                <p id="para-1">At-Least One LowerCase(a-z)</p>
+                <p id="para-2">At-Least One UpperCase(A-Z) </p>
+                <p id="para-3">Min 8 Characters</p>
+                <p id="para-4">Special Symbols</p>
+                <p id="para-5">0-9</p>
+            </div>
+            <br><br>
+    <br><br>
+    <button type="button" onclick="reg()"> Submit</button>
+
+
+    <script>
+
+        function reg(){
+
+
+            let password=document.getElementById('password');
+            password.addEventListener('focus',function(){
+                document.getElementById('pbox').style.display="block";
+            })
+             
+
+             function validateEmail(email) {
+                let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+                }
+
+
+      
+        let username=document.getElementById('uname').value;
+        let uerror=document.getElementById('uerror');
+
+        if(username== "")
+    {
+          uerror.style.display="block";
+          uerror.innerText="UserName is Required";
+
+    }
+
+    else{
+        uerror.style.display="none";
+    }
+
+
+
+    //email
+
+    let email=document.getElementById('email').value;
+    let errorEmail=document.getElementById('errorEmail');
+
+    if(email == "")
+    {
+        errorEmail.style.display="block";
+        errorEmail.innerText="Email is Required";
+    }
+    else if(!validateEmail(email)){
+        errorEmail.style.display="block";
+        errorEmail.innerText="Enter the Valid Email ex.harshani@gmail.com";
+    }
+    else
+    {
+        errorEmail.style.display="none";
+
+    }
+
+
+    password.addEventListener('keyup',function(e){
+        let value=e.target.value;
+        console.log(value);
+
+        if(/^(?=.*[A-Z]).+$/.test(value))
+            {
+            document.getElementById('para-2').style.color="green"
+                }
+            else
+            {
+            document.getElementById('para-2').style.color="red"
+            }
+
+            if(/^(?=.*[a-z]).+$/.test(value))
+            {
+            document.getElementById('para-1').style.color="green"
+            }
+           else
+           {
+            document.getElementById('para-1').style.color="red"
+            }
+
+            if(/^(?=.*[0-9]).+$/.test(value)){
+            document.getElementById('para-5').style.color="green"
+            }
+            else{
+            document.getElementById('para-5').style.color="red"
+            }
+
+             if( /^(?=.*[@$!%*?&]).+$/.test(value)){
+            document.getElementById('para-4').style.color="green"
+            }
+           else{
+            document.getElementById('para-4').style.color="red"
+            }
+           if(value.length>=8)
+           {
+            document.getElementById('para-3').style.color="green"
+           }
+          else
+          {
+            document.getElementById('para-3').style.color="red"
+          }
+            
+        
+            
+        })
+
+        
+    }
+    </script>
+
+    </div>
+</body>
+</html>

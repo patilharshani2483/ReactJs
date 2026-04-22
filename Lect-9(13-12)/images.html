@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Grid Layout</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000;
+}
+
+/* Main container */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+}
+
+/* Image grid section */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    grid-gap: 10px;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Mobile preview */
+.mobile-preview {
+    width: 200px;
+    height: 380px;
+    border: 10px solid #111;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.mobile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Left Image Grid -->
+    <div class="image-grid">
+        <img src="ha.jpeg">
+        <img src="sejal.jpeg.jfif">
+        <img src="ha.jpeg">
+        <img src="ha.jpeg">
+        <img src="ha.jpeg">
+        <img src="sejal.jpeg.jfif">
+    </div>
+
+    <!-- Right Mobile Preview -->
+    <div class="mobile-preview">
+        <img src="ha.jpeg" alt="Mobile View">
+    </div>
+
+</div>
+
+</body>
+</html>

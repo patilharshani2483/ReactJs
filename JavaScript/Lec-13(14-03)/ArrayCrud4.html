@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Form</title>
+
+    <!-- ✅ Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+            <div class="card shadow p-4">
+
+                <h3 class="text-center mb-4">Registration Form</h3>
+
+                <form method="post" id="reg">
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control"  id="username" placeholder="Enter username" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Enter password" required>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100">
+                        Submit
+                    </button>
+
+                </form>
+
+
+                <div class="contanier mt-5">
+                    <h1>Users Info</h1>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>UserName</th>
+                                <th>Email</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="result">
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+    //blank array  :Tempoary array banaya he data store krne ke liye
+    let userData=[];
+
+    //Form Submit Event:Form Submit hone par function run hoga
+    document.getElementById('reg').addEventListener("submit",function(e){
+
+        //Prevent Reload:Page Reload hone se rokta he 
+        e.preventDefault();
+
+       //User Jo input deta hai wo yaha store hota hai
+        let name=document.getElementById('username').value;
+        let email=document.getElementById('email').value;
+
+        //Object Craete kyu:Data ko objects form me store krne ke liye
+        let objects={
+            name:name,
+            email:email
+        };
+
+        //Get LocalStraoge Data :Browser me saved data nikala hai
+        let users=localStorage.getItem("users");
+
+      //localstorage string me data rakhta hai json.parse :array ko object me convertt
+        if(users)
+        {
+            userData=JSON.parse(users);
+        }
+
+        //new Users Ko array me add krne ke liye
+        userData.push(objects);
+
+        //Save back tolocalstorage:array ko string bana ke store kiya
+        localStorage.setItem("users",JSON.stringify(userData));
+
+        displayUsers();
+    });
+
+
+    function displayUsers()
+    {
+        //Data fetch ,agar vo empty ho to
+        let users=JSON.parse(localStorage.getItem("users")) || [];
+
+        //old data is clear
+        let result=document.getElementById("result");
+        result.innerHTML="";
+
+        //har user pe loop chalayega
+        users.forEach((u,index)=>{
+            if(u){ //.null/invalid data avoid krta hai
+
+                //table me data ko add row
+                result.innerHTML +=`
+                <tr>
+                <td>${index + 1}</td>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+        </tr>`;
+    }
+            });
+        } 
+
+        displayUsers();
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

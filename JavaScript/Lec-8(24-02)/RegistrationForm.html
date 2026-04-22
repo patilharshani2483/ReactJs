@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Registration Form</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    .main{
+        background-color:pink;
+        padding:40px;
+        border:2px solid black;
+        width:420px;
+        margin:50px auto;
+        text-align:center;
+    }
+
+    label{
+        font-family:Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    input{
+        padding:5px;
+    }
+
+    button{
+        padding:10px;
+        font-weight:bold;
+        border-radius:10px;
+        font-size:1em;
+        color:green;
+    }
+
+    .error{
+        color:red;
+        font-size:14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="main">
+<form onsubmit="return ValidateForm()">
+
+<h1 style="color:green;">Registration Form</h1>
+<hr><br>
+
+<label>First Name:</label>
+<input type="text" id="fname"><br>
+<span id="fnameErr" class="error"></span><br><br>
+
+<label>Last Name:</label>
+<input type="text" id="lname"><br>
+<span id="lnameErr" class="error"></span><br><br>
+
+<label>Email:</label>
+<input type="text" id="email"><br>
+<span id="emailErr" class="error"></span><br><br>
+
+<label>Password:</label>
+<input type="password" id="password"><br>
+<span id="passErr" class="error"></span><br><br>
+
+<label>Re-type Password:</label>
+<input type="password" id="retypepassword"><br>
+<span id="repassErr" class="error"></span><br><br>
+
+<label>Contact:</label>
+<input type="text" id="contact"><br>
+<span id="contactErr" class="error"></span><br><br>
+
+<label>Gender:</label>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female<br>
+<span id="genderErr" class="error"></span><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+</div>
+
+<script>
+function ValidateForm(){
+    let valid = true;
+
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let retypepassword = document.getElementById("retypepassword").value;
+    let contact = document.getElementById("contact").value.trim();
+    let gender = document.querySelector('input[name="gender"]:checked');
+
+    if(fname === ""){
+        document.getElementById("fnameErr").innerText = "First name is required";
+        valid = false;
+    }
+
+    if(lname === ""){
+        document.getElementById("lnameErr").innerText = "Last name is required";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){
+        document.getElementById("emailErr").innerText = "Enter valid email";
+        valid = false;
+    }
+
+    if(password.length < 6){
+        document.getElementById("passErr").innerText = "Minimum 6 characters";
+        valid = false;
+    }
+
+    if(password !== retypepassword){
+        document.getElementById("repassErr").innerText = "Passwords do not match";
+        valid = false;
+    }
+
+    if(!/^\d{10}$/.test(contact)){
+        document.getElementById("contactErr").innerText = "Enter 10 digit number";
+        valid = false;
+    }
+
+    if(!gender){
+        document.getElementById("genderErr").innerText = "Select gender";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>

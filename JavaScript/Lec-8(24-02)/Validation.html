@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+       body{
+        height: 600px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+       }
+
+        .container
+        {
+            border: 5px solid black;
+            padding: 50px 30px;
+            border-radius: 20px;
+        }
+
+        .form-group
+        {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 20px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+    <h1>Registration Form</h1>
+    <hr>
+    <form method="post" id="frm1">
+        <div class="form-group" id="er-un">
+            <label for="">Enter UserName</label>
+            <input type="text" name="" id="username">
+            <p id="er-uname" style="color: red;display: none;"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="">Enter Email</label>
+            <input type="text" name="" id="email">
+            <p id="er-email" style="color: red;display: none;"></p>
+
+        </div>
+
+        <div class="form-group">
+            <label for="">Enter Password</label>
+            <input type="password" name="" id="">
+        </div>
+        
+        
+
+        <div class="form-group">
+            <input type="submit" value="submit" id="submit">
+        </div>
+    </form>
+    </div>
+
+
+    <script>
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function validateEmail(email) {
+        return emailRegex.test(email);
+        }
+        // document.getElementById('fm1').addEventListener('submit',function(e){
+        //     //Page is Not Refresh
+        //     e.preventDefault(); 
+
+        //     let txt1=document.getElementById('username');
+        //     console.log(txt1.value);
+
+
+        //     if(tx1.value == "")
+        //     {
+        //         alert("Username Required");
+
+        //         let p1=document.createElement('p');
+        //         p1.innerText="Username Required";
+        //         p1.style.color="red";
+        //         document.getElementById('er-un').appendChild(p1);
+        //         //textbox pe focus karega
+        //         txt1.focus();
+        //     }
+        //     else{
+
+        //     }   
+        // })
+
+
+        // new
+
+        document.getElementById('frm1').addEventListener('submit',function(e){
+            e.preventDefault();
+            let txt1=document.getElementById('username');
+            let email=document.getElementById('email');
+            let emailError=document.getElementById('er-email');
+            let unameError=document.getElementById('er-uname');
+
+            console.log(txt1.value);
+
+
+
+            // Username Validation
+            if(txt1.value == "")
+            {
+                unameError.style.display="block";
+                unameError.innerText="UserName Required";
+                txt1.focus();
+            }  
+            else{
+
+                unameError.style.display="none";
+            }
+            
+            // Email Validation
+            if(email.value ==="")
+            {
+                emailError.style.display="block";
+                emailError.innerText="Email Required";
+            }
+
+            else if(validateEmail(email.value)==false)
+            {
+                emailError.style.display="block";
+                emailError.innerText="Enter Valid Email example(abc@gmail.com)";
+            }
+            else{
+                emailError.style.display="none";
+                emailError.innerText="";
+            }
+
+        })
+
+
+
+    </script>
+    
+</body>
+</html>  

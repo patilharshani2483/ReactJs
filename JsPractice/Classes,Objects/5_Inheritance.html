@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    inheritance is passing down properties & methods from parent class to child class
+    class Parent{
+
+    }
+    class Child extends Parent{
+
+    }
+
+
+    if child & parent have same method,childs method will be used[Method Overriding]
+
+    <script>
+        class Parent {
+            hello() {
+                console.log("Harshani");
+
+            }
+        }
+
+        class child extends Parent { }
+        let obj = new child();
+
+
+        class Person {
+            eat() {
+                console.log("eat");
+
+            }
+
+            sleep() {
+                console.log("Sleeping");
+
+            }
+        }
+
+
+        class Enginner extends Person {
+            work() {
+                console.log("Solve pRoblems,build something");
+
+            }
+        }
+
+        let Harshaniobj=new Enginner();
+        console.log(Harshaniobj);
+        
+
+    </script>
+
+
+</body>
+
+</html>

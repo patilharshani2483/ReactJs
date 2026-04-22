@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallBackFunction</title>
+</head>
+<body>
+
+    <script>
+        function sum(a,b)
+        {
+            console.log(a+b);
+            
+        }
+    
+        function calculator(a,b,sumCallback)
+        {
+            sumCallback(a,b);
+        }
+
+        calculator(2,2,sum);
+
+
+        function max(a,b){
+            console.log(a*b);
+            
+        }
+
+        //  max(2,3);
+
+        function calc(a,b,summax){
+            summax(a,b)
+        }
+
+        calc(10,8,max);
+    </script>
+    
+</body>
+</html>

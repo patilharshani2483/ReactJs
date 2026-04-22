@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .slider img{
+            width:100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        button{
+            position: absolute;
+            top:50%;
+            transform: translateY(-50%);
+            background: pink;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        button:nth-child(2)
+        {
+            left: 10px;
+        }
+
+        button:nth-child(3){
+            right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider">
+        <img src="img1.png" alt="slider_img" id="slide">
+
+        <button onclick="prevSlider()">PREV</button>
+        <button onclick="nextSlider()">NEXT</button>
+    </div>
+
+
+    <script>
+
+        let images=['img1.png','img2.png','img3.png'];
+        let index=0;
+
+        function showSlider()
+        {
+            document.getElementById("slide").src=images[index];
+        }
+
+        function nextSlider(){
+            index++;
+            if(index>=images.length)
+        {
+            index=0;
+        }
+        showSlider();
+        }
+
+
+        function prevSlider()
+        {
+            index--;
+            if(index<0)
+        {
+            index=images.length-1;
+        }
+        showSlider();
+        }
+
+    </script>
+
+    
+</body>
+</html>

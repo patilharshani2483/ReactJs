@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jokes App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<h1 class="text-center">Jokes</h1>
+
+<div class="container">
+    <div class="row" id="pro"></div>
+</div>
+
+<script>
+
+function printJokes(JokesArray)
+{
+    let str = "";
+
+    JokesArray.map((item, i) => {
+        str += `
+        <div class="col-md-4 mt-3">
+            <div class="card p-3">
+                <h5>Joke ${i+1}</h5>
+                <p>${item.content}</p>
+                <small>ID: ${item.id}</small>
+            </div>
+        </div>
+        `;
+    });
+
+    document.getElementById('pro').innerHTML = str;
+}
+
+
+function getJokes(printJokes)
+{
+    fetch('https://api.freeapi.app/api/v1/public/randomjokes?limit=10&query=science&inc=categories%252Cid%252Ccontent&page=1')
+    .then((res) => res.json())   // ✅ FIX
+    .then((result) => {
+        printJokes(result.data.data);  // ✅ correct path
+    })
+    .catch((err) => console.log(err));
+}
+
+
+getJokes(printJokes);
+
+</script>
+
+</body>
+</html>

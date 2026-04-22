@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission</title>
+    <script>
+
+        function checkAdmission()
+        {
+            let maths=document.getElementById('maths').value;
+
+            let phy=document.getElementById('phy').value;
+
+            let chem=document.getElementById('chem').value;
+
+
+            //string to number conversion
+            maths=Number(maths);
+            chem=Number(chem);
+            phy=Number(phy);
+
+
+            console.log(maths);
+            console.log(chem);
+            console.log(phy);
+
+
+            if(maths>=65 && phy>=55 && chem >=50)
+           {
+            let total=maths+phy+chem;
+            let subtotal=maths+phy;
+
+            console.log(total);
+            console.log(subtotal);
+
+            if(total>=190 || subtotal>=140)
+           {
+            alert("Eligiable For Admission");
+           }
+
+           else{
+            alert("Not Eligiable For Admission");
+           }
+            
+            
+
+           }
+
+           else{
+            alert("Not Eligiable For Voting");
+           }
+        
+            
+            
+            
+        }
+
+    </script>
+</head>
+<body>
+
+    <p><b>Note:</b>
+    Maths >=65 <br>
+   phys >=55
+   <br>
+   chem >=50
+   <br>
+   Maths+phy+chem >=190
+   maths+phy>=145
+</p>
+
+    <fieldset>
+        <legend>Student Admission</legend>
+        <label for="">Enter Maths Marks:</label>
+        <input type="text" placeholder="Enter a Marks" id="maths">
+        <br><br>
+
+        <label for="">Enter Physics Marks</label>
+        <input type="text" placeholder="Enter a Marks" id="phy">
+        <br><br>
+
+        <label for="">Enter Chemistary Marks</label>
+        <input type="text" placeholder="Enter a Marks" id="chem">
+        <br><br>
+
+        <input type="button" value="submit" onclick="checkAdmission()">
+    </fieldset>
+    
+</body>
+</html>

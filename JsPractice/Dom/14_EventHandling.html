@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <!-- alaways call the second handler2 old ko overide krta he  -->
+    <button id="btn1">Click Here</button>
+    <script>
+        let btn1=document.querySelector("#btn1");
+        btn1.onclick=()=>{
+            console.log("Handler1");
+            let a=24;
+            a++;
+            console.log(a);
+        };
+
+        btn1.onclick =()=>{
+
+            console.log("Handler2");
+            
+        }
+
+        let div=document.querySelector("div");
+        div.onmouseover=()=>{
+            console.log("You are Inside Div");
+            
+        }
+    </script>
+    
+</body>
+</html>

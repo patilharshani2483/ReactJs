@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style-type: none;
+    text-decoration: none;
+}
+
+.student-nav{
+    /* lefttoright,toptobootom */
+    padding: 0px 20px;
+    height: 80px;
+    background-color: rgb(62,62, 169);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.nav-item{
+    display: flex;
+    gap: 20px;
+    height: 100px;
+    align-items: center;
+}
+
+.nav-item ul li{
+    padding: 0px 10px;
+    display: inline-block;
+    /*    */
+}
+
+.nav-item img{
+    height: 30px;
+    width: 50px;
+
+}
+
+.nav-item li a{
+    color: white;
+}
+
+.nav-button{
+    padding: 10px;
+    /* background-color: aqua; */
+}
+
+.nav-button button{
+    padding: 10px 20px;
+    background-color: white;
+    color: rgb(62,62, 169) ;
+    border-radius: 10px;
+    border: none;
+}

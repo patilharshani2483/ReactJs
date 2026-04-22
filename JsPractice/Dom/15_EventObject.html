@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .div{
+            background-color: blue;
+            color: white;
+            border: 2px solid black;
+            padding: 50px;
+            height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- it is special object has details about the event
+    All event handlers have access to the Event Objects properrties and methods
+
+
+    node.event=(e)=>{
+
+    }
+    
+    e.target:kya vo hamere button pe occurance ho rahi he ya input element kya usaka target tha
+    ,e.type,e.clientX,e.clientY -->
+
+    <button id="btn">Clicke Here</button>
+    
+    <div class="div">
+        This is Box
+    </div>
+
+    <script>
+        let btn=document.querySelector("#btn");
+        
+
+        btn.onclick=(evt)=>{
+            console.log(evt);
+            console.log(evt.type);
+            console.log(evt.type); 
+            console.log(evt.clientX,evt.clientY);
+            
+        };
+
+        let div=document.querySelector("div");
+        div.onmouseover=(evt)=>{
+            console.log("You are Inside Div");
+            console.log(evt);
+            console.log(evt.type);
+            console.log(evt.type); 
+            console.log(evt.clientX,evt.clientY);
+            
+            
+        }
+        
+    </script>
+</body>
+</html>
